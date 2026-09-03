@@ -1678,7 +1678,7 @@ function GettingStarted({ completed, toggle }: ChecklistProps): ReactElement {
         <p className="guide-arg-label">Step 1 — Get the repository</p>
         <CommandBlock
           command={
-            'git clone https://github.com/tafseer-yw/yieldWerx-probe-lab.git\ncd yieldWerx-probe-lab'
+            'git clone https://github.com/yieldwerx-sc/yieldwerx-probe-lab.git\ncd yieldwerx-probe-lab'
           }
           compact
         />
@@ -1810,26 +1810,26 @@ function PluginIntroduction({ completed, toggle }: ChecklistProps): ReactElement
           <GuideCallout title="yieldWerx PROBE" icon="check">
             Owns the Dev and QA workflows, evidence lifecycle, specialist agents, reviews, and
             gates.{' '}
-            <ExternalLink href="https://github.com/tafseer-yw/yieldwerx-probe">
+            <ExternalLink href="https://github.com/yieldwerx-sc/yieldwerx-probe">
               Open GitHub repository
             </ExternalLink>
           </GuideCallout>
           <GuideCallout title="yieldWerx Knowledgebase" icon="file">
             Supplies source-traceable product and domain context. It explains terms but never
             replaces the approved requirement.{' '}
-            <ExternalLink href="https://github.com/tafseer-yw/yieldwerx-knowledgebase">
+            <ExternalLink href="https://github.com/yieldwerx-sc/yieldwerx-knowledgebase">
               Open GitHub repository
             </ExternalLink>
           </GuideCallout>
         </div>
         <CommandBlock
           label="Clone PROBE"
-          command="git clone https://github.com/tafseer-yw/yieldwerx-probe.git"
+          command="git clone https://github.com/yieldwerx-sc/yieldwerx-probe.git"
         />
         <CommandBlock
           label="Clone the Knowledgebase"
           command={
-            'git lfs install\ngit clone https://github.com/tafseer-yw/yieldwerx-knowledgebase.git'
+            'git lfs install\ngit clone https://github.com/yieldwerx-sc/yieldwerx-knowledgebase.git'
           }
         />
         <Alert tone="info">
@@ -1889,13 +1889,13 @@ function CoworkGuide({ completed, toggle }: ChecklistProps): ReactElement {
         <CommandBlock
           label="Marketplace repositories"
           command={
-            'https://github.com/tafseer-yw/yieldwerx-probe.git\nhttps://github.com/tafseer-yw/yieldwerx-knowledgebase.git'
+            'https://github.com/yieldwerx-sc/yieldwerx-probe.git\nhttps://github.com/yieldwerx-sc/yieldwerx-knowledgebase.git'
           }
         />
         <CommandBlock
           label="Claude Code alternative"
           command={
-            '/plugin marketplace add https://github.com/tafseer-yw/yieldwerx-probe.git\n/plugin marketplace add https://github.com/tafseer-yw/yieldwerx-knowledgebase.git\n/plugin install yieldwerx-knowledgebase@yieldwerx-company\n/plugin install yw@yieldwerx\n/reload-plugins'
+            '/plugin marketplace add https://github.com/yieldwerx-sc/yieldwerx-probe.git\n/plugin marketplace add https://github.com/yieldwerx-sc/yieldwerx-knowledgebase.git\n/plugin install yieldwerx-knowledgebase@yieldwerx-company\n/plugin install yw@yieldwerx\n/reload-plugins'
           }
         />
         <GuideCallout title="How skills and agents differ" icon="info">

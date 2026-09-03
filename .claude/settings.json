@@ -31,13 +31,21 @@
     ]
   },
   "enabledPlugins": {
-    "yw@yieldwerx": true
+    "yw@yieldwerx": true,
+    "yieldwerx-knowledgebase@yieldwerx-company": true
   },
   "extraKnownMarketplaces": {
     "yieldwerx": {
       "source": {
         "source": "git",
-        "url": "https://github.com/tafseer-yw/yieldwerx-probe.git",
+        "url": "https://github.com/yieldwerx-sc/yieldwerx-probe.git",
+        "ref": "main"
+      }
+    },
+    "yieldwerx-company": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/yieldwerx-sc/yieldwerx-knowledgebase.git",
         "ref": "main"
       }
     }

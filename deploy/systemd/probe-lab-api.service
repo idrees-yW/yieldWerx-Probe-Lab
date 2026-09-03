@@ -13,7 +13,7 @@
 
 [Unit]
 Description=yieldWerx PROBE Lab API
-Documentation=https://github.com/tafseer-yw/yieldWerx-probe-lab
+Documentation=https://github.com/yieldwerx-sc/yieldwerx-probe-lab
 After=network-online.target
 Wants=network-online.target
 

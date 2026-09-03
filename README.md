@@ -19,7 +19,7 @@ A lightweight, fully offline repo bundling **a small wafer-analysis app**, **the
   Run it: `cd probe-lab-app && npm start` (seeds the DB → API :5000 + web :3000). See [`probe-lab-app/README.md`](probe-lab-app/README.md).
 
 - **BDD framework** (`src/`, `steps/`, `features/`, `playwright.config.ts`) — Playwright + `playwright-bdd`. A starter suite ([`features/probe-lab/workflow.feature`](features/probe-lab/workflow.feature)) drives the four workflows through the UI. `npm test` regenerates the specs (`bddgen`) and runs them, auto-starting the app via `webServer`.
-- **PROBE plugin** (`vendor/probe` + [`.claude/settings.json`](.claude/settings.json) + [`probe.config.yaml`](probe.config.yaml)) — `yw@yieldwerx`, from `tafseer-yw/yieldwerx-probe`. Open Claude Code here and the `/yw:*` skills load; `probe.config.yaml` is the consumer contract (paths + commands).
+- **PROBE plugin** (`vendor/probe` + [`.claude/settings.json`](.claude/settings.json) + [`probe.config.yaml`](probe.config.yaml)) — `yw@yieldwerx`, from `yieldwerx-sc/yieldwerx-probe`. Open Claude Code here and the `/yw:*` skills load; `probe.config.yaml` is the consumer contract (paths + commands).
 
 ## Install and run
 
@@ -38,8 +38,8 @@ credentials, no network services, no shared database.
 ### 1. Get the repository
 
 ```bash
-git clone https://github.com/tafseer-yw/yieldWerx-probe-lab.git
-cd yieldWerx-probe-lab
+git clone https://github.com/yieldwerx-sc/yieldwerx-probe-lab.git
+cd yieldwerx-probe-lab
 ```
 
 ### 2. Install dependencies
@@ -133,15 +133,15 @@ Both tracks use the same PROBE loop: **specify → codify → automate → attes
 
 The plugins deliberately have separate responsibilities:
 
-- [yieldWerx PROBE](https://github.com/tafseer-yw/yieldwerx-probe) owns Dev and QA workflows, evidence, specialist agents, reviews, and gates.
-- [yieldWerx Knowledgebase](https://github.com/tafseer-yw/yieldwerx-knowledgebase) supplies source-traceable product and domain context. It cannot replace the approved requirement or fill requirement gaps.
+- [yieldWerx PROBE](https://github.com/yieldwerx-sc/yieldwerx-probe) owns Dev and QA workflows, evidence, specialist agents, reviews, and gates.
+- [yieldWerx Knowledgebase](https://github.com/yieldwerx-sc/yieldwerx-knowledgebase) supplies source-traceable product and domain context. It cannot replace the approved requirement or fill requirement gaps.
 
 Clone them locally as sibling repositories when you want to inspect or contribute to their source. The Knowledgebase includes Git LFS documents:
 
 ```bash
-git clone https://github.com/tafseer-yw/yieldwerx-probe.git
+git clone https://github.com/yieldwerx-sc/yieldwerx-probe.git
 git lfs install
-git clone https://github.com/tafseer-yw/yieldwerx-knowledgebase.git
+git clone https://github.com/yieldwerx-sc/yieldwerx-knowledgebase.git
 ```
 
 Cloning does not install them into Claude.
@@ -163,8 +163,8 @@ Plugins and their skills work in Claude chat and Cowork; plugin sub-agents run i
 Claude Code users can install the same marketplaces with:
 
 ```text
-/plugin marketplace add https://github.com/tafseer-yw/yieldwerx-probe.git
-/plugin marketplace add https://github.com/tafseer-yw/yieldwerx-knowledgebase.git
+/plugin marketplace add https://github.com/yieldwerx-sc/yieldwerx-probe.git
+/plugin marketplace add https://github.com/yieldwerx-sc/yieldwerx-knowledgebase.git
 /plugin install yieldwerx-knowledgebase@yieldwerx-company
 /plugin install yw@yieldwerx
 /reload-plugins

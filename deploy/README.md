@@ -39,7 +39,7 @@ of concurrent users.
 
    ```bash
    sudo install -d -o yieldwerx -g yieldwerx /opt/probe-lab
-   sudo -u yieldwerx git clone https://github.com/tafseer-yw/yieldWerx-probe-lab.git /opt/probe-lab
+   sudo -u yieldwerx git clone https://github.com/yieldwerx-sc/yieldwerx-probe-lab.git /opt/probe-lab
    cd /opt/probe-lab
    npm install
    npm install --ignore-scripts --include=dev --prefix probe-lab-app

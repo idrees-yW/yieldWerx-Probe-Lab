@@ -17,14 +17,14 @@ offline; `npm test` starts the app and runs the BDD suite.
   getByRole/getByTestId. The starter suite
   (`features/probe-lab/workflow.feature`) is the seed QA extends.
 - **PROBE — `vendor/probe` + `.claude/settings.json` + `probe.config.yaml`**:
-  the `yw@yieldwerx` plugin from `tafseer-yw/yieldwerx-probe`. PROBE owns _how_
+  the `yw@yieldwerx` plugin from `yieldwerx-sc/yieldwerx-probe`. PROBE owns _how_
   QA work is designed, reviewed, and gated; this repo owns its code, tests,
   rules, ledgers, and evidence.
 
 ## PROBE is the authority, not this repo
 
 Skills and agents come from the **PROBE plugin**, not from this repository.
-`yw@yieldwerx` (`https://github.com/tafseer-yw/yieldwerx-probe`) supplies 43
+`yw@yieldwerx` (`https://github.com/yieldwerx-sc/yieldwerx-probe`) supplies 43
 `yw:*` skills and 18 specialist agents across a development track, a QA track,
 and skills shared by both.
 This repository owns its code, tests, rules, configuration, ledgers, and

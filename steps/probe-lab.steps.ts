@@ -509,7 +509,7 @@ When(
     const card = page.getByTestId('assessment-qa-01');
     await card
       .getByRole('textbox')
-      .fill('https://github.com/tafseer-yw/yieldWerx-probe-lab/pull/1');
+      .fill('https://github.com/yieldwerx-sc/yieldwerx-probe-lab/pull/1');
     await card.getByRole('button', { name: 'Record pass' }).click();
     await expect(card.getByText('Passed')).toBeVisible();
   },
