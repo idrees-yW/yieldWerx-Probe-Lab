@@ -1,0 +1,89 @@
+# yieldWerx PROBE Lab — the API service.
+#
+# The API has no compiled output: `npm run build` emits only the web bundle
+# (vite.config.ts writes ../dist/practice-web), so the service runs the
+# TypeScript entry point through tsx exactly as development does.
+#
+# Install:
+#   sudo cp deploy/systemd/probe-lab-api.service /etc/systemd/system/
+#   sudo systemd-analyze verify /etc/systemd/system/probe-lab-api.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now probe-lab-api
+#   systemctl status probe-lab-api
+
+[Unit]
+Description=yieldWerx PROBE Lab API
+Documentation=https://github.com/tafseer-yw/yieldWerx-probe-lab
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=yieldwerx
+Group=yieldwerx
+WorkingDirectory=/opt/probe-lab/probe-lab-app
+
+# Secrets and per-host settings live here, never in this unit and never in the
+# repository: YW_AUTH_SECRET and the YW_SEED_PASSWORD_* variables that decide
+# which accounts exist at all.
+#   sudo install -o yieldwerx -g yieldwerx -m 600 /dev/null /etc/probe-lab.env
+EnvironmentFile=/etc/probe-lab.env
+
+# Loopback only. nginx is the only thing that should reach the API.
+#
+# Note what this does NOT do any more: the bind address used to be the trigger
+# for refusing the shipped development JWT secret, and pinning it here meant
+# that guard could never fire on the one deployment that needed it. NODE_ENV
+# below is now the trigger, so a missing YW_AUTH_SECRET stops the service
+# rather than quietly signing tokens with a secret that is public in the
+# repository.
+Environment=YW_API_HOST=127.0.0.1
+Environment=YW_API_PORT=5000
+
+# Production. This decides exactly ONE thing: the API refuses to start on the
+# shipped development auth secret, which is public in the repository.
+#
+# It has nothing to do with which accounts exist. That is decided by the command
+# the operator runs: setup:production cannot create a
+# password-equals-username account, because the flag that would is not passed —
+# and an earlier version of this comment claimed otherwise while the seed never
+# read this variable at all.
+Environment=NODE_ENV=production
+
+# Believe the forwarded client address from this one hop, and no other. Without
+# it every log line names nginx rather than the machine that made the request.
+# Naming the hop rather than passing `true` means an outside caller cannot spoof
+# X-Forwarded-For and be believed.
+#
+# NOTE, because it is easy to assume otherwise: this setting is scoped to THIS
+# SERVICE. The seed and reset guards read the environment of the process you
+# run, so a shell that has not sourced /etc/probe-lab.env does NOT see this
+# line, and `npm run reset` typed at such a shell will happily delete the
+# database. Always run maintenance commands the way the runbook's step 3 does:
+#
+#   set -a; . /etc/probe-lab.env; set +a
+#
+# That file is what makes the guard fire; this line only configures the service.
+Environment=YW_TRUST_PROXY=127.0.0.1
+
+# Straight to the binary. `npx` would resolve through npm, which wants a
+# writable cache under $HOME — and ProtectHome makes that inaccessible — and
+# which would try to fetch tsx from a registry if node_modules were ever
+# installed with --omit=dev.
+ExecStart=/opt/probe-lab/probe-lab-app/node_modules/.bin/tsx api/src/server.ts
+
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=probe-lab-api
+
+# The database is the only thing this service needs to write.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/probe-lab
+
+[Install]
+WantedBy=multi-user.target

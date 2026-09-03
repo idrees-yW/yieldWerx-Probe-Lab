@@ -1,0 +1,64 @@
+schemaVersion: 1
+probeVersion: 3.1.0
+profile: playwright-bdd
+stacks: [node-ts-spa]
+
+# PROBE consumer config for the yieldWerx Playground repo. The PROBE plugin
+# (yw@yieldwerx, vendored at vendor/probe and registered in .claude/settings.json)
+# governs QA delivery; commands below delegate to this repo's npm scripts, which
+# (for build/dev) delegate into probe-lab-app/.
+
+paths:
+  requirements: docs/PRDs
+  features: features
+  ledgers: docs/qa
+  artifacts: .probe/artifacts
+  testData: test-data
+
+commands:
+  generateTests: npm run bddgen
+  lintCode: npm run lint
+  typecheck: npm run typecheck
+  runTests: npm run test
+  build: npm run app:build
+  # The keys the node-ts-spa profile expects a consumer to name. A dev-track
+  # skill that cannot resolve one has to report the capability unavailable
+  # rather than guess an equivalent, so each of these points at a script that
+  # exists in package.json.
+  install: npm install
+  unitTests: npm run test:app
+  appStart: npm run app:dev
+  appSeed: npm run setup --prefix probe-lab-app
+  appReset: npm run app:reset
+  # Case management (AIO Tests) and bug filing (Jira). Secrets come from .env;
+  # verify reachability with `npm run check:connections`.
+  syncBugs: npm run bug:sync
+  aioVerify: npm run aio:verify
+  uiContract: npm run ui:contract
+  uiImpact: npm run ui:impact
+
+integrations:
+  api:
+    # Served by the running app; recon and contract checks read it from here
+    # rather than from a copy that would drift.
+    documentUrl: http://127.0.0.1:5000/openapi.json
+  browser:
+    provider: playwright-mcp
+  caseManagement:
+    provider: aio
+    required: false
+  knowledge:
+    provider: yieldwerx-knowledgebase
+    required: false
+    source: claude-plugin
+    marketplace: yieldwerx-company
+    plugin: yieldwerx-knowledgebase
+    skill: ask-yieldwerx
+    revision: 1.1.1
+
+policies:
+  caseFormat: gherkin
+  caseLanguage: procedural
+  preserveManualTag: true
+  testIdRequired: true
+  wrongBusinessDataSeverity: blocker

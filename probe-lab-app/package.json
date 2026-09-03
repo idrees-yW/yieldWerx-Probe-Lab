@@ -1,0 +1,58 @@
+{
+  "name": "yieldwerx-probe-lab-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The yieldWerx PROBE Lab practice app for Dev and QA workflows.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "presetup": "node ../scripts/ensure-deps.mjs app",
+    "setup": "tsx scripts/setup.ts --with-demo-accounts",
+    "prereset": "node ../scripts/ensure-deps.mjs app",
+    "reset": "tsx scripts/reset.ts && npm run setup",
+    "presetup:production": "node ../scripts/ensure-deps.mjs app",
+    "setup:production": "tsx scripts/setup.ts",
+    "predev:api": "node ../scripts/ensure-deps.mjs app",
+    "dev:api": "tsx watch api/src/server.ts",
+    "predev:web": "node ../scripts/ensure-deps.mjs app",
+    "dev:web": "vite --config web/vite.config.ts",
+    "predev": "node ../scripts/ensure-deps.mjs app",
+    "dev": "concurrently -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "prebuild": "node ../scripts/ensure-deps.mjs app",
+    "build": "tsc --noEmit && vite build --config web/vite.config.ts",
+    "prestart": "node ../scripts/ensure-deps.mjs app",
+    "start": "npm run setup && npm run dev",
+    "pretypecheck": "node ../scripts/ensure-deps.mjs app",
+    "typecheck": "tsc --noEmit",
+    "pretest": "node ../scripts/ensure-deps.mjs app",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@fastify/jwt": "10.2.1",
+    "@fastify/multipart": "10.1.0",
+    "@fastify/swagger": "^9.5.2",
+    "@fastify/swagger-ui": "6.1.1",
+    "@tanstack/react-query": "^5.100.0",
+    "better-sqlite3": "^13.0.3",
+    "csv-parse": "7.0.1",
+    "dotenv": "17.4.2",
+    "fastify": "^5.6.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.0.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^26.1.1",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^6.0.0",
+    "concurrently": "^9.1.0",
+    "tsx": "4.23.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.0"
+  }
+}
