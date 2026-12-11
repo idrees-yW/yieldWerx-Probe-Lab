@@ -66,13 +66,26 @@ On a different resolution, scaling or build, re-check them before a wafer-deleti
 
 The `$comment` entries in the file say what each coordinate is.
 
-## 4. Running
+## 4. First run on a new build (e.g. 4.2.27.22024)
+
+The suites were written and last run green on 4.2.27.22021 – 22023. On a newer build, start small and widen.
+
+1. Static checks in each suite: `npm run typecheck` and `npm run bddgen`. These must pass before anything else.
+2. A wafer-free PAT run: `cd web-modules/pat && npm run pat:safe`. It needs no desktop app and creates no wafers. A failure here is a locator or UI change, or a real product change, not an environment problem.
+3. Check the desktop calibration (section 3) with the app open. Only then start a full skill run.
+4. Treat a new failure as a finding first:
+   - compare the screen with the step;
+   - if the product changed on purpose, update the page object or the expected value;
+   - if not, it is a bug.
+   Known product defects carry `@known-defect` in the feature files.
+
+## 5. Running
 
 In Claude Code, from the repo root, type the skill, e.g. `/pat-regression`. The skill does the preflight, runs `npm run pat:regression` (or the suite's runner), checks the DB and the logs, cleans up only the suite's own items, and writes a report.
 
 You can also run a suite directly, for example `cd web-modules/pat && npm run pat:regression`. The suite README lists the switches; `SKIP_WAFER_CLEAR=1` / `PAT_NO_WAFER_WRITES=1` give a run that creates no wafers.
 
-## 5. Safety rules the suites follow
+## 6. Safety rules the suites follow
 
 - They create and delete only their own items: policies, rules and templates named `PAT-REG-*`, `GDBN-REG-*`, `SBLSYL-REG-*`, and SPC template ids recorded at creation.
 - Wafers are deleted only after every dependent case has run, through desktop Delete Data.

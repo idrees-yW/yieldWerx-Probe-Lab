@@ -22,7 +22,7 @@ a **blocker**. Every value is therefore checked against Passed / Total Units com
 
 ## Where
 - Web: http://localhost:9090. DB: from the suite's `.env.qa`; never print it.
-- Desktop app 4.2.27.22023 open on yW_idrees_19_license2, with no report and no **Delete Data** dialog open. A leftover Delete Data dialog is modal and swallows every mouse click.
+- Desktop app (same build as the web app under test; written on 4.2.27.22023) open on the suite DB (`E2E_DB_NAME`), with no report and no **Delete Data** dialog open. A leftover Delete Data dialog is modal and swallows every mouse click.
 - Upload Service process "REG-RT Customer X" for the real-time stage.
 - Logs: `C:\YieldWerxLogs\yw_SPC_service.log` and `yw_web.log`.
 

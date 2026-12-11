@@ -20,7 +20,7 @@ The QA owner asks for SBL/SYL testing or a regression cycle. Run it after PAT/GD
 - Web app: http://localhost:9090 (build in `reports/build.txt` after a run). DB: the suite `.env.qa` (never print it).
 - SPC API must be up: IIS site "SPC API27" (:13020). There is no separate SBL/SYL API.
 - Upload Service running, process "REG-RT Customer X" listening on `D:\D Drive Data\Data to load\REG-RT-Staging\Realtime-CX`.
-- Desktop app 4.2.27.22023 open on the suite DB (only for the final wafer deletion).
+- Desktop app (same build as the web app under test; written on 4.2.27.22023) open on the suite DB (only for the final wafer deletion).
 
 ## How
 1. Preflight:

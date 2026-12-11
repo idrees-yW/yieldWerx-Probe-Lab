@@ -22,7 +22,7 @@ GDBN decides which good dies are scrapped. A wrong neighbourhood calculation sil
 ## Where
 - Web app: http://localhost:9090. DB: from the suite's `.env.qa`; never print it.
 - Upload Service process "REG-RT Customer X" for real-time.
-- Desktop app 4.2.27.22023, open on the suite DB.
+- Desktop app (same build as the web app under test; written on 4.2.27.22023), open on the suite DB.
 - Logs: `C:\YieldWerxLogs\yw_gdbn_service.log` and `yw_web.log`.
 
 ## How

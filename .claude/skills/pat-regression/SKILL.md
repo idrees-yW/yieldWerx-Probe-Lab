@@ -22,7 +22,7 @@ PAT limits and the P-wafer bin changes are calculated business data. A plausible
 ## Where
 - Web app: http://localhost:9090. DB: from the suite's `.env.qa`; never print it.
 - Real-time uploads go through the Upload Service: process "REG-RT Customer X", folder `D:\D Drive Data\Data to load\REG-RT-Staging\Realtime-CX` (`web-modules/shared/realtime/upload-service.mjs`). Never run the user's "Customer X" process (#5).
-- Desktop app 4.2.27.22023, open on the suite DB. It is used for the report checks and for wafer deletion. Send input only to that window (act.ps1 foreground guard).
+- Desktop app (same build as the web app under test; written on 4.2.27.22023), open on the suite DB. It is used for the report checks and for wafer deletion. Send input only to that window (act.ps1 foreground guard).
 - Logs: `C:\YieldWerxLogs\yw_pat_service.log` and `yw_web.log`. Archive them or record their byte offsets before the run.
 
 ## How
