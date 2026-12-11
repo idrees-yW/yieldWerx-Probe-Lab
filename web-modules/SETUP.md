@@ -18,7 +18,7 @@ The skills are in `.claude/skills/<name>/SKILL.md`. Each one says what it runs, 
 
    ```bash
    git clone https://github.com/idrees-yW/yieldWerx-Probe-Lab.git
-   cd yieldWerx-probe-lab
+   cd yieldWerx-Probe-Lab
    git checkout regression-suites
    ```
 
@@ -44,7 +44,7 @@ The skills are in `.claude/skills/<name>/SKILL.md`. Each one says what it runs, 
 | yieldWerx **desktop app**, same build, **open, maximised and unlocked** on the suite DB, on the **main screen** | all (wafer deletion), SPC (template creation), desktop report checks | Drives the UI by screen coordinates; see section 3 |
 | **Upload Service** running, with process **"REG-RT Customer X"** listening on a folder | real-time stages | The skills name the folder as `D:\D Drive Data\Data to load\REG-RT-Staging\Realtime-CX`; use your own and point the process at it |
 | **SPC API** IIS site (`:13020`) up | SBL/SYL, SPC | `curl http://localhost:13020/` must answer |
-| Test data loaded: **CUSTOMER X / WAFER SORT / 4670**, PREBAKE + POSTBAKE, lots **73631** and **73632** | all | Source STDFs for real-time uploads are read from `D:\D Drive Data\Data to load\SWM Test Data\<Prebake|Postbake> <lot>` (`shared/realtime/upload.mjs`, `upload-service.mjs`, `--src-dir` overrides) |
+| Test data loaded: **CUSTOMER X / WAFER SORT / 4670**, PREBAKE + POSTBAKE, lots **73631** and **73632** | all | Source STDFs for real-time uploads are read from `D:\D Drive Data\Data to load\SWM Test Data\Prebake 73631` (and `Postbake 73631`, `Prebake 73632`, `Postbake 73632`) (`shared/realtime/upload.mjs`, `upload-service.mjs`, `--src-dir` overrides) |
 | Service logs in `C:\YieldWerxLogs` | log checks | Override with `PAT_SERVICE_LOG_DIR`, `GDBN_SERVICE_LOG_DIR`, `WEB_LOG_DIR` |
 
 Before every run, start the keep-awake helper so the PC does not lock mid-run:
