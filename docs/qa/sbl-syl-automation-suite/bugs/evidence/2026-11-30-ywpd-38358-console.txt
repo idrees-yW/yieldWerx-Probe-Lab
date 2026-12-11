@@ -1,0 +1,11 @@
+STEP 1: create and Execute SBLSYL-REG-EVID-38358 (Device 4670) today
+        × Success! SBL/SYL Rule has been Processed.
+        templates created (DB): 193 "SBL Template 11/30/2026 12:23:08 PM" CreatedOn 2026-11-30 12:23:08 ; 194 "SYL Template 11/30/2026 12:23:08 PM" CreatedOn 2026-11-30 12:23:08
+        DB server time now: 2026-11-30 12:23:30 | browser date: 11/30/2026
+        page defaults: From Date 11/10/2026, To Date 12/01/2026
+STEP 2: SBL/SYL Template, Devices 4670, From Date 11/10/2026 (default), To Date typed: 11/30/2026 (today) > Search
+        rows listed: 0; of them created today by this rule: 0
+        request sent: /Spc/GenerateSBLSYLFailuresSummaryReport SelectedDevices=4670&FromDate=11%2F10%2F2026&ToDate=11%2F30%2F2026&dFromDate=11%2F10%2F2026&dToDate=12%2F01%2F2026&X-Requested-With=XMLHttpRequest
+STEP 3: SBL/SYL Template, Devices 4670, From Date 11/10/2026 (default), To Date typed: 12/01/2026 (tomorrow) > Search
+        rows listed: 2; of them created today by this rule: 2
+        request sent: /Spc/GenerateSBLSYLFailuresSummaryReport SelectedDevices=4670&FromDate=11%2F10%2F2026&ToDate=12%2F01%2F2026&dFromDate=11%2F10%2F2026&dToDate=12%2F01%2F2026&X-Requested-With=XMLHttpRequest

@@ -1,0 +1,3 @@
+import { query } from '@core/db';
+console.log(JSON.stringify(query(`select w.Wafer_Sequence s, l.Lot_ID lot, w.Wafer_ID id, w.Probing_Sequence ps, w.SourceWaferSequence src, w.Policy_Name pol, w.FirstProbed_Wafer_Sequence fp from WAFER w join LOT l on l.Lot_Sequence=w.Lot_Sequence where w.Probing_Sequence <= -2`)));
+console.log(JSON.stringify(query(`select w.Wafer_Sequence s, w.Probing_Sequence ps from WAFER w join LOT l on l.Lot_Sequence=w.Lot_Sequence where l.Facility_ID='CUSTOMER X' and l.Program_Name='PREBAKE' and ((l.Lot_ID='73631' and w.Wafer_ID in ('1','7'))) and w.Probing_Sequence>=-1`)));

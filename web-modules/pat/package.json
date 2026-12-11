@@ -1,0 +1,55 @@
+{
+  "name": "yw-web-pat-automation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Playwright + playwright-bdd automation for the real yieldWerx Web PAT module — fully independent of the yieldWerx-probe-lab practice framework.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "ensure-deps": "node scripts/ensure-deps.mjs",
+    "prebddgen": "node scripts/ensure-deps.mjs",
+    "bddgen": "bddgen",
+    "pretest": "node scripts/ensure-deps.mjs",
+    "test": "bddgen && playwright test",
+    "pretest:chromium": "node scripts/ensure-deps.mjs",
+    "test:chromium": "bddgen && playwright test --project=chromium",
+    "pretest:ui": "node scripts/ensure-deps.mjs",
+    "test:ui": "bddgen && playwright test --ui",
+    "pretest:headed": "node scripts/ensure-deps.mjs",
+    "test:headed": "bddgen && playwright test --project=chromium",
+    "prepat:regression": "node scripts/ensure-deps.mjs",
+    "pat:regression": "bddgen && node scripts/run-regression.mjs",
+    "pretypecheck": "node scripts/ensure-deps.mjs",
+    "typecheck": "tsc --noEmit",
+    "prelint": "node scripts/ensure-deps.mjs",
+    "lint": "eslint .",
+    "prelint:fix": "node scripts/ensure-deps.mjs",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "open:lastreport": "npx playwright show-report reports/playwright-report",
+    "prepat:realtime": "node scripts/ensure-deps.mjs",
+    "pat:realtime": "bddgen && playwright test --project=chromium --grep @realtime-upload",
+    "prepat:safe": "node scripts/ensure-deps.mjs",
+    "pat:safe": "bddgen && node scripts/run-safe.mjs"
+  },
+  "dependencies": {
+    "dotenv": "17.4.2",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.61.1",
+    "@types/node": "26.1.1",
+    "eslint": "10.7.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-import-resolver-typescript": "3.10.1",
+    "eslint-plugin-import-x": "4.17.1",
+    "playwright-bdd": "9.2.0",
+    "prettier": "3.9.5",
+    "rimraf": "6.0.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.64.0"
+  }
+}

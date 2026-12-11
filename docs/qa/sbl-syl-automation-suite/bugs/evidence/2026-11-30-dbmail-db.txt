@@ -1,0 +1,6 @@
+Rule SBLSYL-REG-EVID-DBMAIL3; build 4.2.27.22023; DB yW_idrees_19_license2
+Browser confirmation on the second Execute: "SBL/SYL Rule has been already Processed. if you still want to process it again then old templates will be deleted!" -> OK
+Message shown: × Error! Error in rule data deleting.
+Chart data BEFORE the second Execute: [{"Id":179,"RequestStatus":"Live","ControlLimit":4,"Result":20,"ResultSummary":5},{"Id":180,"RequestStatus":"Live","ControlLimit":4,"Result":20,"ResultSummary":5}]
+Chart data AFTER the second Execute (unchanged = delete rolled back): [{"Id":179,"RequestStatus":"Live","ControlLimit":4,"Result":20,"ResultSummary":5},{"Id":180,"RequestStatus":"Live","ControlLimit":4,"Result":20,"ResultSummary":5}]
+DB objects calling msdb.dbo.sp_send_dbmail: [{"name":"t_spctemplatecontrollimit","tbl":"SpcTemplateControlLimit"},{"name":"t_spctemplateresult","tbl":"SpcTemplateResult"},{"name":"t_spctemplateresultsummary","tbl":"SpcTemplateResultSummary"}]

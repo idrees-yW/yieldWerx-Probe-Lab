@@ -1,0 +1,358 @@
+[
+ {
+  "screen": "SPC Template",
+  "field": "#FromDate",
+  "value": "11/13/2026",
+  "readonly": false,
+  "pickers": [
+   {
+    "cls": "datepicker",
+    "w": 392,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 392,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-o",
+    "w": 170,
+    "h": 10,
+    "dayCells": 42,
+    "title": "November 2026"
+   }
+  ],
+  "usable": false
+ },
+ {
+  "screen": "SPC Template",
+  "field": "#ToDate",
+  "value": "12/04/2026",
+  "readonly": false,
+  "pickers": [
+   {
+    "cls": "datepicker valid",
+    "w": 392,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 392,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-o",
+    "w": 170,
+    "h": 10,
+    "dayCells": 42,
+    "title": "December 2026"
+   }
+  ],
+  "usable": false
+ },
+ {
+  "screen": "Failure Summary",
+  "field": "#FromDate",
+  "value": "11/13/2026",
+  "readonly": false,
+  "pickers": [
+   {
+    "cls": "datepicker",
+    "w": 392,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 392,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-o",
+    "w": 170,
+    "h": 10,
+    "dayCells": 42,
+    "title": "November 2026"
+   }
+  ],
+  "usable": false
+ },
+ {
+  "screen": "Failure Summary",
+  "field": "#ToDate",
+  "value": "12/04/2026",
+  "readonly": false,
+  "pickers": [
+   {
+    "cls": "datepicker valid",
+    "w": 392,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 392,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-o",
+    "w": 170,
+    "h": 10,
+    "dayCells": 42,
+    "title": "December 2026"
+   }
+  ],
+  "usable": false
+ },
+ {
+  "screen": "MR2",
+  "field": "#FromDate",
+  "value": "11/13/2026",
+  "readonly": false,
+  "pickers": [
+   {
+    "cls": "datepicker",
+    "w": 392,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 392,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker datepicker-dropdown dropdown-menu",
+    "w": 227,
+    "h": 246,
+    "dayCells": 42,
+    "title": "November 2026"
+   }
+  ],
+  "usable": true
+ },
+ {
+  "screen": "MR2",
+  "field": "#ToDate",
+  "value": "12/03/2026",
+  "readonly": false,
+  "pickers": [
+   {
+    "cls": "datepicker valid",
+    "w": 392,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 392,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker datepicker-dropdown dropdown-menu",
+    "w": 227,
+    "h": 246,
+    "dayCells": 42,
+    "title": "December 2026"
+   }
+  ],
+  "usable": true
+ },
+ {
+  "screen": "Realtime SPC chart filter",
+  "field": "#tbFilterStartDate_224",
+  "value": "",
+  "readonly": true,
+  "pickers": [
+   {
+    "cls": "datepicker",
+    "w": 148,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 148,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 148,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 148,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 148,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 148,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-o",
+    "w": 170,
+    "h": 10,
+    "dayCells": 42,
+    "title": "December 2026"
+   }
+  ],
+  "usable": false
+ },
+ {
+  "screen": "Realtime SPC chart filter",
+  "field": "#tbFilterEndDate_224",
+  "value": "",
+  "readonly": true,
+  "pickers": [
+   {
+    "cls": "datepicker",
+    "w": 148,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 148,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 148,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 148,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 148,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 148,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-o",
+    "w": 170,
+    "h": 10,
+    "dayCells": 42,
+    "title": "December 2026"
+   }
+  ],
+  "usable": false
+ },
+ {
+  "screen": "View Chart filter",
+  "field": "#tbFilterStartDate_224",
+  "value": "",
+  "readonly": true,
+  "pickers": [
+   {
+    "cls": "datepicker",
+    "w": 148,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 148,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-o",
+    "w": 170,
+    "h": 10,
+    "dayCells": 42,
+    "title": "December 2026"
+   }
+  ],
+  "usable": false
+ },
+ {
+  "screen": "View Chart filter",
+  "field": "#tbFilterEndDate_224",
+  "value": "",
+  "readonly": true,
+  "pickers": [
+   {
+    "cls": "datepicker",
+    "w": 148,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker",
+    "w": 148,
+    "h": 26,
+    "dayCells": 0,
+    "title": ""
+   },
+   {
+    "cls": "datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-o",
+    "w": 170,
+    "h": 10,
+    "dayCells": 42,
+    "title": "December 2026"
+   }
+  ],
+  "usable": false
+ }
+]

@@ -1,0 +1,19 @@
+{
+  "summary": "GDBN / GDBN-Z | Manual GDBN: after APPLY OTHER LOTS/WAFERS, a new selection followed by SAVE ALL TO YIELDWERX saves only the wafer on screen; the other selected wafers get no MG wafer and no message",
+  "description": "Problem in one sentence\nIf you use APPLY OTHER LOTS/WAFERS on one selection and then go back, select other wafers, calculate and click SAVE ALL TO YIELDWERX, only the wafer on screen is saved. The other wafers of the new selection are not saved, and nothing tells the user.\n\nBuild 4.2.27.22024 (web). Database yW_idrees_19_license2. Found by Javed Iqbal while reviewing PR 10427 (YWPD-36829 / YWPD-36830); reproduced by QA (Muhammad Idrees) on 2026-12-10. The developer review reports the same behaviour on 4.2.27.22023 and gives the cause: the APPLY flag kept in the session is not cleared when a new selection is loaded.\n\nTerms used here\nDOWN GRADE / SCRAP DIE: lets the user pick dies by hand and mark them bad.\nAPPLY OTHER LOTS/WAFERS: copies the hand-picked positions to every other selected wafer.\nSAVE ALL TO YIELDWERX: saves every selected wafer as a new MG wafer (Manual GDBN wafer).\n\nSteps to reproduce\n1. Open yieldWerx Web > GDBN / GDBN-Z > Manual GDBN / GDBN-Z.\n2. Select Facility CUSTOMER X, Work Center WAFER SORT, Device 4670, Test Program PREBAKE, lot 73631, wafers 1 and 3, and a GDBN policy (QA used QA-MG-Repro-Policy). Click Calculate Manual GDBN / GDBN-Z.\n3. Click DOWN GRADE / SCRAP DIE, select the pass dies 27,0 and 28,1, and confirm. Click APPLY OTHER LOTS/WAFERS (message \"Success! Down Grading applied to all other lots and wafers\").\n4. Do not save. Go back to Manual GDBN / GDBN-Z and make a new selection: the same Facility, Work Center, Device, Test Program and lot, wafers 4 and 6, the same policy. Click Calculate Manual GDBN / GDBN-Z.\n5. The result page shows WAFERS SELECTED: 2 and Lots/Wafers 73631~4, 73631~6. Do not pick any die.\n6. Click SAVE ALL TO YIELDWERX.\n7. Look for the new MG wafers of wafers 4 and 6.\n\nExpected result\nTwo MG wafers are saved, one for wafer 4 and one for wafer 6, each the same as its source wafer plus its GDBN result (nothing was picked in the new selection). The APPLY of the earlier, unsaved selection plays no part.\n\nActual result\nOnly one MG wafer is saved: 10493 for wafer 4 (the wafer on screen). Wafer 6 gets no MG wafer. No error or warning is shown. QA waited 4 minutes and checked the WAFER table.\nIn a fresh session (no earlier APPLY), the same SAVE ALL on two wafers saves both (MG 10508 and 10510), so the earlier APPLY is what breaks it.\n\nWhy it matters\nThe user believes every selected wafer was saved. Wafers are silently missing from the results, the GDBN dashboard and every report built on the MG wafers.\n\nRelated\nYWPD-36829, YWPD-36830 (same Down Grade + APPLY + SAVE ALL area).\n\nAttachments\nmgB-1-new-selection.png: the new selection (2 wafers, 73631~4 and 73631~6) before saving.\nmgB-2-after-save-all.png: the page after SAVE ALL TO YIELDWERX.\nmg-issues-results.json: the wafers saved (case B) and the fresh-session control (case D).\n\nDB query\nSELECT Wafer_Sequence, Wafer_ID, Probing_Sequence, Policy_Name FROM WAFER WHERE Policy_Name = 'QA-MG-Repro-Policy' AND Wafer_Sequence = 10493;",
+  "fields": {
+    "parent": { "key": "YWPD-26854" },
+    "components": [{ "id": "13130" }],
+    "customfield_12368": ["4.2.27.22024"],
+    "versions": [{ "id": "12502" }],
+    "customfield_12110": { "id": "10835" },
+    "customfield_12225": [{ "id": "11029" }],
+    "customfield_12108": { "id": "10806" },
+    "priority": { "id": "3" }
+  },
+  "attachments": [
+    "docs/qa/gdbn-automation-suite/bugs/evidence/2026-12-10-mg-review/mgB-1-new-selection.png",
+    "docs/qa/gdbn-automation-suite/bugs/evidence/2026-12-10-mg-review/mgB-2-after-save-all.png",
+    "docs/qa/gdbn-automation-suite/bugs/evidence/2026-12-10-mg-review/mg-issues-results.json"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "summary": "SPC | Opening the chart URL of a Rejected SPC template throws NullReferenceException in _ChartPanelPartial.cshtml (line 576) and silently redirects to the template grid",
+  "description": "Build: 4.2.27.22023 (web http://localhost:9090). Database: yW_idrees_19_license2.\n\nSummary\n\nA Rejected SPC template is correctly hidden from the grid, the dashboard and the real-time page. But opening its chart URL directly (for example from a bookmark, browser history or a link shared before the template was rejected) makes the server throw an unhandled NullReferenceException while rendering the chart panel. The user is redirected to the SPC Template grid with no message explaining why no chart is shown.\n\nSteps to reproduce\n\n- Closed Loop Monitoring > SPC > SPC Template: click \"Reject\" on a template that is \"Ready For Approval\" (here 220, Yield By Lot). It becomes Rejected and disappears from the grid.\n- Open http://localhost:9090/Spc/Index?rs=local&p2=220&RequestType=ViewChart&isSpc=True in the browser (the same URL \"View Chart\" opens for a visible template).\n- Check C:\\YieldWerxLogs\\yw_web.log.\n\nExpected\n\nNo exception. The page says that the template has been rejected or is not available, or the request is handled without an error being logged.\n\nActual (reproduced 2026-12-04 11:40:13 in front of the QA owner; first seen 2026-12-03 13:30:54)\n\n- The browser ends on /Spc/SpcTemplateReport (the template grid). No chart, no message.\n- yw_web.log: \"ERROR - There is an error while processing the request.\" System.NullReferenceException: Object reference not set to an instance of an object. at ASP._Page_Views_Spc_Partials__ChartPanelPartial_cshtml.Execute() in ...\\WebApp\\Views\\Spc\\Partials\\_ChartPanelPartial.cshtml:line 576, at ASP._Page_Views_Spc_Index_cshtml.Execute() in ...\\WebApp\\Views\\Spc\\Index.cshtml:line 119.\n\nEvidence (attached)\n\n- 1-rejected-url.png: the page after opening the URL; no chart, no message.\n- 2-web-log.png: the yw_web.log lines written by that request.\n- yw_web-excerpt.log: the full yw_web.log text written during the reproduction.\n\nRCA status\n\nNot started. Inferred: Index.cshtml renders _ChartPanelPartial for the requested template id, and the partial dereferences chart data that is null for a Rejected (inactive) template instead of checking the template state first.\n\nFound during: SPC regression recon, 2026-12-03. Reproduced live in front of the QA owner.",
+  "fields": {
+    "parent": { "key": "YWPD-26854" },
+    "components": [{ "id": "13126" }],
+    "customfield_12368": ["4.2.27.22023"],
+    "versions": [{ "id": "12502" }],
+    "customfield_12110": { "id": "10835" },
+    "customfield_12225": [{ "id": "11029" }],
+    "customfield_12108": { "id": "10805" },
+    "priority": { "id": "5" }
+  },
+  "attachments": [
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-04-rejected-url/1-rejected-url.png",
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-04-rejected-url/2-web-log.png",
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-04-rejected-url/yw_web-excerpt.log"
+  ]
+}

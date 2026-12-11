@@ -1,0 +1,3 @@
+import { query } from '@core/db';
+console.log(JSON.stringify(query(`select w.Wafer_Sequence s, w.Wafer_ID id, w.Probing_Sequence ps, cast(w.IsActive as int) a, w.SourceWaferSequence src, w.Good_Count g, w.Policy_Name pol from WAFER w join LOT l on l.Lot_Sequence=w.Lot_Sequence where l.Facility_ID='CUSTOMER X' and l.Program_Name='PREBAKE' and l.Lot_ID='73631' and w.Wafer_ID in ('65','5')  order by w.Wafer_ID, w.Wafer_Sequence`)));
+console.log(JSON.stringify(query(`select ID, Lot_ID, Wafer_ID, Wafer_Sequence, Status, PAT_Wafer_Sequence, Date_Modified, left(ErrorMessage,200) err from PAT_Dashboard where Wafer_ID='65' and Lot_ID='73631' order by ID`)));

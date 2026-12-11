@@ -1,0 +1,48 @@
+{
+  "summary": "SPC | Date fields - the calendar (date picker) opens collapsed (about 10 px high, empty) on SPC Template, Failure Summary and the chart Filter Options; only MR2 shows a usable calendar",
+  "description": "Build: 4.2.27.22023 (web http://localhost:9090). Database: yW_idrees_19_license2. Data: Customer X / WAFER SORT / 4670 / PREBAKE. Browser: Chromium/Chrome, maximised window, 1920x1080.\n\nSummary\n\nEvery date field of the SPC module is meant to open a calendar so the user can pick a date. Only the MR2 report does. On every other SPC screen, clicking a date field opens a calendar that is collapsed to a thin empty strip (about 170 x 10 pixels) directly under the field. The month and its 42 day cells are present in the page, but they cannot be seen or clicked.\n\nThe impact is largest on the chart Filter Options. Its \"Show Points Between Selected Time\" Start Date and End Date boxes are read-only: a date can be entered ONLY through the calendar. Because the calendar never opens properly, a user cannot filter an SPC chart by time at all. On SPC Template and Failure Summary the From Date / To Date boxes accept typing, so typing is the only workaround there.\n\nSteps to reproduce\n\n- Log in to the web application and open Closed Loop Monitoring > SPC > MR2. Click \"From Date\". A full calendar opens (November 2026, day grid, \"Today\"). This is the expected behaviour.\n- Open Closed Loop Monitoring > SPC > SPC Template. Click \"From Date\" and then \"To Date\".\n- Open Closed Loop Monitoring > SPC > Failure Summary. Click \"From Date\" and then \"To Date\".\n- Open Closed Loop Monitoring > SPC > Realtime SPC (with at least one Live template). In a chart, open \"Filter Options\" and click \"Start Date\" and then \"End Date\" under \"Show Points Between Selected Time\".\n- Repeat the previous step on a chart opened with \"View Chart\" from the SPC Template grid.\n\nExpected\n\nEach date field opens the same usable calendar as on MR2, so the user can pick the date (and must be able to on the chart filter, whose boxes are read-only).\n\nActual\n\nOn SPC Template, Failure Summary, Realtime SPC chart filter and View Chart filter, the calendar opens as a thin empty strip under the field. Nothing can be selected. Measured on the opened calendar element (class \"datepicker datepicker-dropdown dropdown-menu datepicker-orient-left datepicker-orient-...\"):\n\n- MR2 From Date / To Date: 227 x 246 px, 42 day cells: usable.\n- SPC Template From Date / To Date: 170 x 10 px, 42 day cells present but hidden: not usable.\n- Failure Summary From Date / To Date: 170 x 10 px: not usable.\n- Realtime SPC chart Filter Options Start Date / End Date: 170 x 10 px: not usable (and the boxes are read-only).\n- View Chart Filter Options Start Date / End Date: 170 x 10 px: not usable (and the boxes are read-only).\n\nEvidence (attached)\n\n- owner-recording-2026-12-03_15-29-30.mp4: the QA owner's screen recording. MR2 shows the calendar; the other SPC screens show only the thin strip.\n- MR2-FromDate.png, MR2-ToDate.png: the working calendar.\n- SPC-Template-FromDate.png, Failure-Summary-ToDate.png, View-Chart-filter-tbFilterStartDate_224.png and the other captures: the collapsed strip.\n- results.json: size and day-cell count of the calendar for each of the 10 fields.\n\nRCA status\n\nNot started. Inferred only: the calendar is rendered (the day cells exist) but its height collapses on every SPC screen except MR2. The collapsed pickers carry the extra classes \"datepicker-orient-left datepicker-orient-...\" that the MR2 picker does not. This points to a difference in date picker initialisation or styling between MR2 and the other SPC pages.\n\nFound during: SPC regression recon, 2026-12-03 (reported by the QA owner, reproduced by automation on every SPC date field).",
+  "fields": {
+    "parent": {
+      "key": "YWPD-26854"
+    },
+    "components": [
+      {
+        "id": "13126"
+      }
+    ],
+    "customfield_12368": [
+      "4.2.27.22023"
+    ],
+    "versions": [
+      {
+        "id": "12502"
+      }
+    ],
+    "customfield_12110": {
+      "id": "10835"
+    },
+    "customfield_12225": [
+      {
+        "id": "11029"
+      }
+    ],
+    "customfield_12108": {
+      "id": "10806"
+    },
+    "priority": {
+      "id": "3"
+    }
+  },
+  "attachments": [
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-03-calendar/owner-recording-2026-12-03_15-29-30.mp4",
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-03-calendar/MR2-FromDate.png",
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-03-calendar/MR2-ToDate.png",
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-03-calendar/SPC-Template-FromDate.png",
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-03-calendar/SPC-Template-ToDate.png",
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-03-calendar/Failure-Summary-FromDate.png",
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-03-calendar/Failure-Summary-ToDate.png",
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-03-calendar/Realtime-SPC-chart-filter-tbFilterStartDate_224.png",
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-03-calendar/View-Chart-filter-tbFilterStartDate_224.png",
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-03-calendar/results.json"
+  ]
+}

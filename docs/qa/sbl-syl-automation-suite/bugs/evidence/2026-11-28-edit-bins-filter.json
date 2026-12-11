@@ -1,0 +1,17 @@
+{
+ "hit": {
+  "box": [
+   1507,
+   621,
+   13,
+   13
+  ],
+  "topmost": "DIV#.thumbnail"
+ },
+ "c0": false,
+ "c1": false,
+ "r1": false,
+ "before": 20,
+ "after": 20,
+ "flagged": 0
+}

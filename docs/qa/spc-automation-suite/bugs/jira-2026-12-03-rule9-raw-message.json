@@ -1,0 +1,40 @@
+{
+  "summary": "SPC | Desktop SPC Settings - a non-numeric or empty Rule9 \"Yield drops from\" value shows the raw .NET error \"Warning Message: Input string was not in a correct format.\" instead of a validation message",
+  "description": "Build: 4.2.27.22023 (desktop). Database: yW_idrees_19_license2. Data: Customer X / WAFER SORT / 4670 / PREBAKE.\n\nSummary\n\nIn the desktop \"SPC Settings\" dialog (Create/Request SPC Template), entering text (for example \"abc\") or leaving Rule9 \"Yield drops from\" empty and clicking \"Save Changes\" shows a message box with the raw .NET exception text: \"Warning Message: Input string was not in a correct format.\"\n\nThe message does not tell the user which field is wrong or what is allowed. It exposes an internal parsing error rather than a validation result. The template is correctly not saved. For comparison, the same dialog gives a clear message for values above 100 (\"Yield should be less than or equal to 100%!\"), and the web Settings dialog says \"Value can only be between 0 and 100\".\n\nSteps to reproduce\n\n- Desktop: Reports > Yield Trend > Yield By Wafer/Screen. Select Customer X / PREBAKE, both lots and all wafers, then Execute and OK on Time Period.\n- Click \"Create/Request SPC Template\".\n- General Settings: Historical Data Time Frame = Years, Interval 5.\n- SPC Alarm Settings: a valid Sending Alert Email Address and Alert Recipient Email ID.\n- SPC Rules: Rule9 \"Yield drops from\" = abc (also try: an empty value).\n- Click \"Save Changes\".\n\nExpected\n\nA validation message that names the field and the allowed input, for example \"Yield drops from must be a number between 0 and 100\". The dialog stays open and no template is created.\n\nActual\n\nA message box titled \"yieldWerx Ver 4.2.27.22023\": \"Warning Message: Input string was not in a correct format.\" with OK. The dialog stays open and no template is created. The same raw message appears for an empty value.\n\nEvidence (attached)\n\n- 4-rule9-abc-entered.png: SPC Rules tab with \"abc\".\n- 5-rule9-abc-raw-message.png: the raw .NET message.\n\nRCA status\n\nNot started. Inferred: the Rule9 value is parsed to a number without a prior numeric check, and the parse exception message is shown as-is.\n\nFound during: SPC regression recon, 2026-12-03. Reproduced live in front of the QA owner.",
+  "fields": {
+    "parent": {
+      "key": "YWPD-26854"
+    },
+    "components": [
+      {
+        "id": "13126"
+      }
+    ],
+    "customfield_12368": [
+      "4.2.27.22023"
+    ],
+    "versions": [
+      {
+        "id": "12502"
+      }
+    ],
+    "customfield_12110": {
+      "id": "10835"
+    },
+    "customfield_12225": [
+      {
+        "id": "11029"
+      }
+    ],
+    "customfield_12108": {
+      "id": "10805"
+    },
+    "priority": {
+      "id": "5"
+    }
+  },
+  "attachments": [
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-03-rule9/4-rule9-abc-entered.png",
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-03-rule9/5-rule9-abc-raw-message.png"
+  ]
+}

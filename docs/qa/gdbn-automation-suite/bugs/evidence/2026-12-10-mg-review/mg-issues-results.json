@@ -1,0 +1,179 @@
+{
+ "B": {
+  "picked": 2,
+  "applied": "× Success! Down Grading applied to all other lots and wafers",
+  "newSelectionHeader": {
+   "SelectedLots": "1",
+   "SelectedWafers": "2",
+   "DeviceName": "4670",
+   "TestProgram": "PREBAKE",
+   "PolicyName": "QA-MG-Repro-Policy"
+  },
+  "newSelectionWafers": [
+   "73631~4",
+   "73631~6"
+  ],
+  "growls": [],
+  "expectedSaved": [
+   "4",
+   "6"
+  ],
+  "savedWaferIds": [
+   "4"
+  ],
+  "wafers": [
+   {
+    "seq": 10493,
+    "wid": "4",
+    "good": 678,
+    "created": "2022-02-15 03:21:25",
+    "source": {
+     "27,0": "P0",
+     "28,1": "P0"
+    },
+    "saved": {
+     "27,0": "P0",
+     "28,1": "P0"
+    }
+   }
+  ]
+ },
+ "D": {
+  "growls": [],
+  "wafers": [
+   {
+    "seq": 10508,
+    "wid": "1",
+    "good": 680,
+    "created": "2022-02-14 15:00:37"
+   },
+   {
+    "seq": 10510,
+    "wid": "3",
+    "good": 677,
+    "created": "2022-02-14 23:13:51"
+   }
+  ],
+  "saveAllNet": [
+   "--- SAVE ALL",
+   "07:26:51 POST 200 /GDBN/SaveAllDownGradeWaferDies {\"otherWaferSequences\":[\"1076\"],\"ruleIndex\":\"211\"} => true"
+  ]
+ },
+ "A": {
+  "picked": 2,
+  "applied": "× Success! Down Grading applied to all other lots and wafers",
+  "shownAfterSwitch": "73631~3",
+  "growls": [],
+  "selectionDies": [
+   {
+    "x": 27,
+    "y": 0
+   },
+   {
+    "x": 28,
+    "y": 1
+   }
+  ],
+  "wafers": [
+   {
+    "seq": 10556,
+    "wid": "1",
+    "good": 678,
+    "created": "2022-02-14 15:00:37",
+    "source": {
+     "27,0": "P0",
+     "28,1": "P0"
+    },
+    "saved": {
+     "27,0": "F111",
+     "28,1": "F111"
+    }
+   },
+   {
+    "seq": 10557,
+    "wid": "3",
+    "good": 677,
+    "created": "2022-02-14 23:13:51",
+    "source": {
+     "27,0": "P0",
+     "28,1": "P0"
+    },
+    "saved": {
+     "27,0": "P0",
+     "28,1": "P0"
+    }
+   },
+   {
+    "seq": 10558,
+    "wid": "4",
+    "good": 677,
+    "created": "2022-02-15 03:21:25",
+    "source": {
+     "27,0": "P0",
+     "28,1": "P0"
+    },
+    "saved": {
+     "27,0": "F111",
+     "28,1": "F111"
+    }
+   }
+  ],
+  "net": [
+   "--- SAVE ALL",
+   "07:29:21 POST 200 /GDBN/SaveAllDownGradeWaferDies {\"otherWaferSequences\":[\"1074\",\"1077\"],\"ruleIndex\":\"211\"} => true"
+  ]
+ },
+ "C": {
+  "batch1": {
+   "dies": [
+    {
+     "x": 27,
+     "y": 0
+    },
+    {
+     "x": 26,
+     "y": 1
+    }
+   ],
+   "picked": 2
+  },
+  "batch2": {
+   "dies": [
+    {
+     "x": 28,
+     "y": 1
+    },
+    {
+     "x": 29,
+     "y": 1
+    }
+   ],
+   "picked": 2
+  },
+  "growls": [],
+  "wafers": [
+   {
+    "seq": 10619,
+    "wid": "1",
+    "good": 678,
+    "created": "2022-02-14 15:00:37",
+    "source": {
+     "27,0": "P0",
+     "26,1": "P0",
+     "28,1": "P0",
+     "29,1": "P0"
+    },
+    "saved": {
+     "27,0": "P0",
+     "26,1": "P0",
+     "28,1": "F111",
+     "29,1": "F111"
+    }
+   }
+  ],
+  "singleSaveNet": [
+   "--- SAVE TO YIELDWERX",
+   "07:31:44 POST 200 /GDBN/SaveDownGradeWaferDies {\"waferSequence\":\"1074\"} => true"
+  ]
+ }
+}

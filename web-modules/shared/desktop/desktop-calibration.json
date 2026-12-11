@@ -1,0 +1,241 @@
+{
+  "$comment": "Calibration of the yieldWerx desktop app for desktop-verify.mjs. Coordinates are window-image pixels of the maximised main window (act.ps1 convention); 'p' prefixed entries are selection-panel coordinates shifted by act.ps1's calib offset. A build change is a one-line fix here. Values were taken from the manual 2026-11-19..21 session on 4.2.27.22023 (scratchpad desk/*.sh) and must be re-confirmed on the first live run.",
+  "build": "4.2.27.22023",
+  "windowTitleLike": "*4.2.27.2202[34]*yW_idrees_19_license2*",
+  "csvExportDir": "\\\\ywsrv\\Temp\\IdreesReports\\DataExtraction",
+  "selection": {
+    "openPanel": "click:102,128;wait:1500",
+    "facilityRowY": {
+      "base": 187,
+      "step": 13,
+      "x": 55,
+      "index": {
+        "$comment": "row number in the Facility list, which is sorted like ORDER BY Facility_ID; 2026-12-10 a new facility <Generic Wafer Probe Facility> sorts first, so CUSTOMER X moved from 1 to 2. Re-check when a facility is added.",
+        "CUSTOMER X": 2,
+        "CUSTOMER X NDM": 3
+      }
+    },
+    "testProgramRow": {
+      "PREBAKE": "pclick:578,213",
+      "POSTBAKE": "name:POSTBAKE"
+    },
+    "lotRowY": {
+      "base": 199,
+      "step": 19,
+      "x": 718,
+      "index": {
+        "73631": 1,
+        "73632": 2
+      }
+    },
+    "selectAllWafers": "in:Wafer (T/F/S)|Deselect;in:Wafer (T/F/S)|Select;wait:1000;names",
+    "selectedCountPattern": "Wafer \\(T/F/S\\): (\\d+)/(\\d+)/(\\d+)",
+    "$testProgramRow": "PREBAKE is the coordinate used by hand. POSTBAKE was never selected by hand: it is clicked by its UI Automation name and must be confirmed on the first live run (the selected-count check catches a wrong pick).",
+    "probeFilters": {
+      "$": "Filter on the wafer list P (probe count) column, calibrated live 2026-11-24 on 4.2.27.22023: operator icon pclick:1107,200 opens Starts with (973,219) ... Does not match (978,315, a regular expression); text cell pclick:1148,200; clear icon pclick:1197,200. SOURCE excludes every generated-wafer label (P/MP PAT, G/MG GDBN, Z/MZ GDBN-Z) and keeps probe rows 1, 2, ... and merged M. SendKeys: {^} is ^, {|} is |, parentheses must not be used.",
+      "P": "pclick:1107,200;wait:1000;pclick:973,219;wait:1200;pclick:1148,200;keys:^a;keys:P;keys:{TAB};wait:2500",
+      "MP": "pclick:1107,200;wait:1000;pclick:973,219;wait:1200;pclick:1148,200;keys:^a;keys:MP;keys:{TAB};wait:2500",
+      "G": "pclick:1107,200;wait:1000;pclick:973,219;wait:1200;pclick:1148,200;keys:^a;keys:G;keys:{TAB};wait:2500",
+      "MG": "pclick:1107,200;wait:1000;pclick:973,219;wait:1200;pclick:1148,200;keys:^a;keys:MG;keys:{TAB};wait:2500",
+      "Z": "pclick:1107,200;wait:1000;pclick:973,219;wait:1200;pclick:1148,200;keys:^a;keys:Z;keys:{TAB};wait:2500",
+      "MZ": "pclick:1107,200;wait:1000;pclick:973,219;wait:1200;pclick:1148,200;keys:^a;keys:MZ;keys:{TAB};wait:2500",
+      "SOURCE": "pclick:1107,200;wait:1000;pclick:978,315;wait:1200;pclick:1148,200;keys:^a;keys:{^}P${|}{^}MP${|}{^}G${|}{^}MG${|}{^}Z${|}{^}MZ$;keys:{TAB};wait:2500",
+      "ALL": "pclick:1197,200;wait:2500"
+    },
+    "selectAllLots": "in:Lot (T|Deselect;in:Lot (T|Select;wait:4000",
+    "$selectAllLots": "multi-lot: the Lot group's own Select button (same pattern as the Wafer group). Not used by hand yet: confirm live.",
+    "lotLevelCountPattern": "Lot \\(T/I/E/S\\): (\\d+)/(\\d+)/(\\d+)/(\\d+)",
+    "waferListFirstRow": null,
+    "$waferListFirstRow": "single-wafer scenarios: coordinates of the first wafer row in the wafer list (click selects just that wafer). Not captured in the manual session -> those scenarios are PENDING until set."
+  },
+  "closeAll": {
+    "step": "keys:{ESC};keys:^{F4};wait:1500",
+    "max": 15,
+    "cleanTitlePattern": "license2 - \\["
+  },
+  "grid": {
+    "scrollRight": "click:1850,1082",
+    "scrollClicksPerPage": 4,
+    "maxPages": 8,
+    "ocrScale": 2,
+    "copy": "keys:^a;wait:300;keys:^c;wait:800",
+    "$copy": "Tried first: select all grid rows and copy; the clipboard is read as TSV. Falls back to OCR of the Data tab when the grid refuses to copy."
+  },
+  "reports": {
+    "bh": {
+      "title": "Bin Histogram",
+      "open": "keys:{ESC};click:83,78;wait:7000",
+      "before": "",
+      "execute": "name:Execute;wait:{WAIT}",
+      "waitMs": {
+        "base": 8000,
+        "perWafer": 1800
+      },
+      "dataTab": "click:100,152;wait:2500",
+      "gridCrop": [
+        40,
+        170,
+        1860,
+        0
+      ],
+      "rowHeight": 19,
+      "firstCell": "click:150,232"
+    },
+    "wm": {
+      "title": "Wafer Map report",
+      "open": "keys:{ESC};click:155,78;wait:7000",
+      "before": "",
+      "execute": "name:Execute;wait:{WAIT}",
+      "waitMs": {
+        "base": 8000,
+        "perWafer": 1800
+      },
+      "dataTab": "click:110,170;wait:3000",
+      "gridCrop": [
+        40,
+        190,
+        1880,
+        0
+      ],
+      "rowHeight": 19,
+      "firstCell": "click:150,255",
+      "chartTab": "click:60,170;wait:2500",
+      "chartHeader": {
+        "$": "Chart tab: each wafer panel header reads Wafer ID: n [P], Yield: x%, Dies Count (TF/T/P/F/X/U): a/b/c/d/e/f (OCR); panels scroll with PGDN",
+        "crop": [
+          40,
+          210,
+          1860,
+          80
+        ],
+        "pageKeys": "keys:{PGDN};wait:1500",
+        "maxPages": 6
+      },
+      "exportMenu": "name:Export;wait:800;menus;keys:{ESC}"
+    },
+    "yw": {
+      "title": "Yield Trend > Yield By Wafer",
+      "open": "keys:{ESC};wait:300;keys:%r;wait:800;keys:{DOWN 6};keys:{RIGHT};wait:600;keys:{DOWN 7};keys:{ENTER};wait:7000",
+      "before": "",
+      "execute": "name:Execute;wait:3000",
+      "dialogs": {
+        "Time Period": "click:1076,646"
+      },
+      "afterDialogWaitMs": 15000,
+      "dataTab": "click:93,152;wait:2500",
+      "gridCrop": [
+        40,
+        140,
+        1860,
+        0
+      ],
+      "rowHeight": 19,
+      "firstCell": "click:150,235",
+      "exportMenu": "name:Export;wait:800;menus;keys:{ESC}"
+    },
+    "de": {
+      "title": "Data Extraction (die-level CSV)",
+      "open": "keys:{ESC};wait:300;keys:%r;wait:800;keys:{DOWN 2};keys:{RIGHT};wait:600;keys:{ENTER};wait:8000",
+      "before": "",
+      "execute": "name:Execute;wait:{WAIT}",
+      "waitMs": {
+        "base": 15000,
+        "perWafer": 4000
+      },
+      "$selection": "Data Extraction has its own floating panel (unshifted coordinates). It exports every wafer of the lot; the CSV is filtered by Wafer_ID + Probe_Count afterwards, so no probe filter is typed here.",
+      "selection": {
+        "openPanel": "click:102,128;wait:2000",
+        "facilityRowY": {
+          "base": 184,
+          "step": 13,
+          "x": 60
+        },
+        "testProgramRow": {
+          "PREBAKE": "click:520,209",
+          "POSTBAKE": "click:520,196"
+        },
+        "lotRowY": {
+          "base": 196,
+          "step": 19,
+          "x": 700
+        },
+        "selectAllWafers": "click:987,384;wait:2500;names",
+        "selectedCountPattern": "Wafer \\(T/S\\): (\\d+)/(\\d+)",
+        "$calibrated": "Data Extraction selection panel calibrated live 2026-11-24 (4.2.27.22023); its wafer group reads \"Wafer (T/S): a/b/c\"."
+      },
+      "export": "click:120,153;wait:1200;click:108,206;wait:5000",
+      "saveConfirm": "click:1040,634;wait:1000"
+    },
+    "sbd": {
+      "title": "Stacked Bin Distribution",
+      "open": "keys:{ESC};click:119,78;wait:7000",
+      "before": "",
+      "execute": "name:Execute;wait:{WAIT}",
+      "waitMs": {
+        "base": 8000,
+        "perWafer": 1800
+      },
+      "dataTab": "click:100,152;wait:2500",
+      "gridCrop": [
+        40,
+        170,
+        1860,
+        0
+      ],
+      "rowHeight": 19,
+      "firstCell": "click:150,232"
+    },
+    "yl": {
+      "title": "Yield Trend > Yield By Lot",
+      "open": "keys:{ESC};wait:300;keys:%r;wait:800;keys:{DOWN 6};keys:{RIGHT};wait:600;keys:{DOWN 6};keys:{ENTER};wait:7000",
+      "before": "",
+      "execute": "name:Execute;wait:3000",
+      "dialogs": {
+        "Time Period": "click:1076,646"
+      },
+      "afterDialogWaitMs": 15000,
+      "dataTab": "click:93,152;wait:2500",
+      "chartTab": "click:52,152;wait:2500",
+      "gridCrop": [
+        40,
+        140,
+        1860,
+        0
+      ],
+      "rowHeight": 19,
+      "firstCell": "click:150,235",
+      "lotLevel": true,
+      "chartHeader": {
+        "$": "Chart tab header: Wafer Count, Pass Count, Lot Count (T/I/E), Total Unique Dies, Average Yield (OCR)",
+        "crop": [
+          700,
+          195,
+          600,
+          75
+        ]
+      },
+      "exportMenu": "name:Export;wait:800;menus;keys:{ESC}"
+    }
+  },
+  "binCountBasis": "die records with a bin (= Total Die(s) Test); pct columns are count / Total Unique Die. Confirmed offline from the 2026-11-21 lot 73631 CSV vs Stacked Bin Distribution grid (2040/33/39/... identical).",
+  "optionIndex": {
+    "$": "combo item index (HOME + n DOWN) for values seen by hand; --discover replaces this with the full list read from the UI.",
+    "Bin Type": {
+      "Hard Bin": 0,
+      "Soft Bin": 1
+    }
+  },
+  "specifyBinsSubset": null,
+  "$specifyBinsSubset": "steps that restrict Specify Bins to 0/61/62/65 (a dialog). Not captured by hand -> bins-subset scenarios are PENDING until set.",
+  "menuAxes": {
+    "$": "options that live in a report toolbar drop-down rather than in Report Options: {open} lists the items (act menus), the value is then clicked by name",
+    "wm": {
+      "Die Color": "name:Die Color;wait:800;menus;keys:{ESC}",
+      "Reticle Map": "name:Reticle Map;wait:800;menus;keys:{ESC}"
+    },
+    "yw": {
+      "Point Labels": "name:Point Labels;wait:800;menus;keys:{ESC}"
+    }
+  },
+  "$csvExportDir": "Live 2026-11-24: Export > CSV writes here (message \"successfully exported to \\\\ywsrv\\Temp\\IdreesReports\\DataExtraction\\DataExtraction<stamp>.csv. Do you want to open it?\" -> No at 1040,634)."
+}

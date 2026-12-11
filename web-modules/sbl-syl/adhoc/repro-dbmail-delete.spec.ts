@@ -1,0 +1,30 @@
+/** Live repro for the QA owner: delete a processed SBL/SYL rule whose charts were viewed (suite rule only). */
+import fs from 'node:fs';
+import { test } from '@playwright/test';
+import { SblSylRulesPage } from '../src/pages/SblSylPages';
+import { query } from '../src/core/db';
+const NAME = 'SBLSYL-REG-EVID-DBMAIL';
+const EV = '../../docs/qa/sbl-syl-automation-suite/bugs/evidence/2026-11-30-dbmail';
+const LOG = 'C:/YieldWerxLogs/yw_web.log';
+const counts = () => JSON.stringify(query(`select t.Id, (select count(*) from SpcTemplateControlLimit c where c.SpcTemplateId=t.Id) cl, (select count(*) from SpcTemplateResultSummary s where s.SpcTemplateId=t.Id) summ from SpcTemplate t where t.SBLSYLRuleId=99`));
+test('delete processed rule', async ({ page }) => {
+  test.setTimeout(300_000);
+  if (!query(`select ID from SBYL_Rules where ID=99 and Rule_Name='${NAME}'`).length) throw new Error('suite rule 99 not found');
+  console.log('BEFORE chart rows:', counts());
+  page.on('response', (r) => { if (/SBYL|SBLSYL/i.test(r.url()) && r.request().method() === 'POST') console.log(`REQUEST ${r.request().method()} ${r.url().replace(/^https?:\/\/[^/]+/, '')} -> ${r.status()}`); });
+  const r = new SblSylRulesPage(page);
+  await r.open();
+  await page.waitForTimeout(3000);
+  const offset = fs.statSync(LOG).size;
+  console.log('STEP: click Delete on', NAME);
+  const shown = await r.delete(NAME);
+  console.log('MESSAGE SHOWN:', shown.join(' | ') || '(none)');
+  await page.screenshot({ path: `${EV}-delete-message.png` });
+  await page.waitForTimeout(8000);
+  const fd = fs.openSync(LOG, 'r'); const size = fs.statSync(LOG).size; const buf = Buffer.alloc(size - offset); fs.readSync(fd, buf, 0, buf.length, offset); fs.closeSync(fd);
+  const lines = buf.toString('utf8').split(/\r?\n/);
+  const keep = lines.filter((l) => /ERROR -|SqlException|sp_send_dbmail|DeleteTemplateData|DeleteSBYLRuleData/.test(l));
+  fs.writeFileSync(`${EV}-delete-web-log.txt`, keep.join('\n'));
+  console.log('WEB LOG:\n' + (keep.map((l) => l.trim().slice(0, 260)).join('\n') || '(no ERROR entry)'));
+  console.log('AFTER rule rows:', JSON.stringify(query(`select ID from SBYL_Rules where ID=99`)), 'chart rows:', counts());
+});

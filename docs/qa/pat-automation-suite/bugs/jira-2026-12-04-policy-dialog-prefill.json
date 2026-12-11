@@ -1,0 +1,18 @@
+{
+  "summary": "PAT | PAT Policies – Edit and Copy of a Test Program policy show Test Program \"POSTBAKE\" and an empty PAT Rules grid instead of the policy's stored PREBAKE and its rule",
+  "description": "Build: 4.2.27.22023 (web http://localhost:9090). Database: yW_idrees_19_license2. Data: CUSTOMER X / WAFER SORT / 4670.\n\nSummary\n\nOpening an existing Test Program level PAT policy with \"Edit\" or \"Copy\" in Quality & PAT > PAT Policies does not show the policy as it is stored. The Test Programs drop-down shows POSTBAKE (the policy is PREBAKE) and the PAT Rules grid is empty (the policy has one active rule). Facility, Work Center, Device, Type and the policy name are shown correctly.\n\nIf the user saves this dialog, the policy is saved with the wrong test program and no rules: PAT would then run on the wrong test program, or not at all, without any warning. Copy produces a new policy built on the wrong test program.\n\nSteps to reproduce\n\n- Quality & PAT > PAT Policies. Policy \"PAT-REG-CX-POL-STATIC-TP\" (Type Test Program, CUSTOMER X / WAFER SORT / 4670 / PREBAKE, rule \"PAT-REG-CX-STATIC-TP\").\n- Click \"Edit\" on that row. Wait 20 seconds.\n- Close the dialog without saving. Click \"Copy\" on the same row. Wait 20 seconds.\n\nExpected\n\nBoth dialogs show the stored policy: Test Programs = PREBAKE and the PAT Rules grid lists \"PAT-REG-CX-STATIC-TP\" (checked). Copy shows the same, with the name \"PAT-REG-CX-POL-STATIC-TP - Copy\".\n\nActual (2026-12-04, reproduced 3 times: two automated runs and one direct check in the visible browser)\n\n- Edit: Policy Name \"PAT-REG-CX-POL-STATIC-TP\", Facilities CUSTOMER X, Work Centers WAFER SORT, Devices 4670, Test Programs POSTBAKE, PAT Rules grid empty.\n- Copy: Policy Name \"PAT-REG-CX-POL-STATIC-TP - Copy\", same values, Test Programs POSTBAKE, PAT Rules grid empty.\n- Database (independent check): PAT_Policies ID 134 \"PAT-REG-CX-POL-STATIC-TP\": Test_Program PREBAKE, Type T.P, Facility CUSTOMER X, Work_Center WAFER SORT, IsActive 1. PAT_PolicyWithRules links the active rule \"PAT-REG-CX-STATIC-TP\" (Test_Program PREBAKE).\n- yw_web.log: no ERROR or Exception for these requests (only the unrelated SMTP authentication errors of the SPC e-mail).\n- The same scenario (TC-PAT-REG-021, Copy shows Test Program PREBAKE) passed on 2026-11-28 on this build and database.\n\nEvidence (attached)\n\n- 1-edit-dialog-postbake-no-rules.png: Edit dialog, Test Programs POSTBAKE, empty PAT Rules grid.\n- 2-copy-dialog-postbake-no-rules.png: Copy dialog, same.\n\nRCA status\n\nNot started. Observed: the stored policy and its rule are correct in the database; only the dialog shows them wrongly. Inferred: when the dialog is pre-filled, the Test Programs drop-down keeps its first option (POSTBAKE) instead of selecting the stored value, and the rule grid is then loaded for a test program the rule does not belong to (or not at all).\n\nFound during: PAT regression, 2026-12-04 (TC-PAT-REG-021 / 022).",
+  "fields": {
+    "parent": { "key": "YWPD-26854" },
+    "components": [{ "id": "13128" }],
+    "customfield_12368": ["4.2.27.22023"],
+    "versions": [{ "id": "12502" }],
+    "customfield_12110": { "id": "10835" },
+    "customfield_12225": [{ "id": "11029" }],
+    "customfield_12108": { "id": "10806" },
+    "priority": { "id": "3" }
+  },
+  "attachments": [
+    "docs/qa/pat-automation-suite/bugs/evidence/2026-12-04-policy-dialog/1-edit-dialog-postbake-no-rules.png",
+    "docs/qa/pat-automation-suite/bugs/evidence/2026-12-04-policy-dialog/2-copy-dialog-postbake-no-rules.png"
+  ]
+}

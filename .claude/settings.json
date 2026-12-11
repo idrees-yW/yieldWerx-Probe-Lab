@@ -18,7 +18,11 @@
       "Bash(git diff*)",
       "Bash(git log*)",
       "Bash(git branch*)",
-      "Bash(git show*)"
+      "Bash(git show*)",
+      "Bash(npm run pat:regression:*)",
+      "Bash(npm run gdbn:regression:*)",
+      "Bash(npm run spc:regression:*)",
+      "Bash(npm run sblsyl:regression:*)"
     ],
     "deny": [
       "Read(./.env)",

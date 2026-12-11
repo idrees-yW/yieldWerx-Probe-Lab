@@ -1,0 +1,13 @@
+{
+  "name": "qa",
+  "baseUrl": "http://localhost:9090",
+  "apiBaseUrl": "",
+  "_comment": "Real values (baseUrl override + qa role credentials) come from .env.qa — see README.md. This committed file carries no secrets.",
+  "auth": {
+    "mock": false,
+    "roles": {
+      "qa": {}
+    }
+  },
+  "timeouts": {}
+}

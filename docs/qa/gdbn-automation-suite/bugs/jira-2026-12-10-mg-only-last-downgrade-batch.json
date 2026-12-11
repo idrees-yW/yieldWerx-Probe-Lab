@@ -1,0 +1,20 @@
+{
+  "summary": "GDBN / GDBN-Z | Manual GDBN: when DOWN GRADE / SCRAP DIE is used twice on a wafer, only the dies of the last time are saved; the earlier picked dies are saved as good",
+  "description": "Problem in one sentence\nIf you use DOWN GRADE / SCRAP DIE on a wafer, then use it again to pick more dies, and then save, only the dies of the second time are saved as bad. The dies picked the first time are saved as good.\n\nBuild 4.2.27.22024 (web). Database yW_idrees_19_license2. Found by Javed Iqbal while reviewing PR 10427 (YWPD-36829 / YWPD-36830); reproduced by QA (Muhammad Idrees) twice on 2026-12-10. The developer review reports the same behaviour on 4.2.27.22023.\n\nTerms used here\nDie: one chip on the wafer, found by its position X,Y. Bin 0 = pass (good), any other bin = fail (bad).\nDOWN GRADE / SCRAP DIE: lets the user pick dies by hand and mark them bad (GDBN bin 111).\nSAVE TO YIELDWERX: saves the wafer as a new MG wafer (Manual GDBN wafer).\n\nSteps to reproduce\n1. Open yieldWerx Web > GDBN / GDBN-Z > Manual GDBN / GDBN-Z.\n2. Select Facility CUSTOMER X, Work Center WAFER SORT, Device 4670, Test Program PREBAKE, lot 73631, wafer 1, and a GDBN policy (QA used QA-MG-Repro-Policy: Gross 3x3, threshold 0.3, GDBN bins 111/112). Click Calculate Manual GDBN / GDBN-Z.\n3. Click DOWN GRADE / SCRAP DIE, select the pass dies 27,0 and 26,1, and click DOWN GRADE / SCRAP DIE in the window.\n4. Click DOWN GRADE / SCRAP DIE again, select the pass dies 28,1 and 29,1, and click DOWN GRADE / SCRAP DIE in the window.\n5. Click SAVE TO YIELDWERX.\n6. Look at the new MG wafer at positions 27,0, 26,1, 28,1 and 29,1.\n\nExpected result\nAll four picked dies are bin 111 (fail) on the MG wafer, and its Good_Count is 680 - 4 = 676 (wafer 1 has 680 pass dies).\nIf only one Down Grade selection per wafer is intended, the window must say so (for example show the earlier picks already selected) instead of silently dropping them.\n\nActual result\n| Die | Source wafer 1 | MG wafer 10619 |\n| 27,0 (first time) | pass, bin 0 | pass, bin 0 (WRONG) |\n| 26,1 (first time) | pass, bin 0 | pass, bin 0 (WRONG) |\n| 28,1 (second time) | pass, bin 0 | fail, bin 111 |\n| 29,1 (second time) | pass, bin 0 | fail, bin 111 |\nGood_Count of MG 10619 is 678 (only 2 dies removed). First run: MG 10488, same result. No message is shown.\n\nWhy it matters\nDies the user decided to scrap are saved as good, so the MG wafer's Good_Count and yield are too high and those chips can be treated as good. Picking dies in more than one pass (for example one area, then another) is a normal way to work.\n\nRelated\nYWPD-36829 (GDBN dies lost after Down Grade + APPLY + SAVE ALL).\n\nAttachments\nmgC-1-after-batch1.png: the wafer after the first DOWN GRADE / SCRAP DIE.\nmgC-2-after-batch2.png: the wafer after the second DOWN GRADE / SCRAP DIE.\nmgC-3-after-save.png: the page after SAVE TO YIELDWERX.\nmg-issues-results.json: die states of the source and MG wafer (case C) and the request sent.\n\nDB query\nSELECT d.X, d.Y, d.PF_Flag, d.HBin_Number FROM prebake_001 d WHERE d.Wafer_Sequence = 10619 AND ((d.X = 27 AND d.Y = 0) OR (d.X = 26 AND d.Y = 1) OR (d.X = 28 AND d.Y = 1) OR (d.X = 29 AND d.Y = 1));\nSELECT Good_Count FROM WAFER WHERE Wafer_Sequence = 10619;",
+  "fields": {
+    "parent": { "key": "YWPD-26854" },
+    "components": [{ "id": "13130" }],
+    "customfield_12368": ["4.2.27.22024"],
+    "versions": [{ "id": "12502" }],
+    "customfield_12110": { "id": "10835" },
+    "customfield_12225": [{ "id": "11029" }],
+    "customfield_12108": { "id": "10809" },
+    "priority": { "id": "2" }
+  },
+  "attachments": [
+    "docs/qa/gdbn-automation-suite/bugs/evidence/2026-12-10-mg-review/mgC-1-after-batch1.png",
+    "docs/qa/gdbn-automation-suite/bugs/evidence/2026-12-10-mg-review/mgC-2-after-batch2.png",
+    "docs/qa/gdbn-automation-suite/bugs/evidence/2026-12-10-mg-review/mgC-3-after-save.png",
+    "docs/qa/gdbn-automation-suite/bugs/evidence/2026-12-10-mg-review/mg-issues-results.json"
+  ]
+}

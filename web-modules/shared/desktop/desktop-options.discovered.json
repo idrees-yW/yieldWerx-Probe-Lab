@@ -1,0 +1,397 @@
+{
+ "at": "2026-11-24T14:38:51.566Z",
+ "build": "4.2.27.22023",
+ "bh": {
+  "window": "yieldWerx Ver 4.2.27.22023 - [Michael Justin] - yW_idrees_19_license2 - [Bin Histogram Report]",
+  "at": "2026-11-24T19:39:13.3076556+05:00",
+  "groups": [
+   {
+    "group": "X-Axis Label",
+    "current": "Bin Number",
+    "controlType": "Pane",
+    "items": [
+     "Bin Number",
+     "Bin Name"
+    ]
+   },
+   {
+    "group": "Specify Bins",
+    "current": "All",
+    "controlType": "Pane",
+    "items": [
+     "All",
+     "Custom"
+    ]
+   },
+   {
+    "group": "Color Scheme",
+    "current": "Default",
+    "controlType": "Pane",
+    "items": [
+     "Default",
+     "User Defined",
+     "Bins Color Map",
+     "Auto"
+    ]
+   },
+   {
+    "group": "Group By",
+    "current": "Wafer",
+    "controlType": "Pane",
+    "items": [
+     "Wafer",
+     "Site",
+     "Lot",
+     "Device Name/LOT ID",
+     "Test Program",
+     "Wafer Group"
+    ]
+   },
+   {
+    "group": "Bin Type",
+    "current": "Hard Bin",
+    "controlType": "Pane",
+    "items": [
+     "Hard Bin",
+     "Soft Bin"
+    ]
+   },
+   {
+    "group": "Sort By",
+    "current": "Bin Number",
+    "controlType": "Pane",
+    "items": [
+     "Bin Number",
+     "Bin Occurrence"
+    ]
+   }
+  ]
+ },
+ "sbd": {
+  "window": "yieldWerx Ver 4.2.27.22023 - [Michael Justin] - yW_idrees_19_license2 - [Stacked Bin Distribution Report]",
+  "at": "2026-11-24T19:39:35.4618444+05:00",
+  "groups": [
+   {
+    "group": "Specify Bins",
+    "current": "All",
+    "controlType": "Pane",
+    "items": [
+     "All",
+     "Custom"
+    ]
+   },
+   {
+    "group": "Group By",
+    "current": "Wafer",
+    "controlType": "Pane",
+    "items": [
+     "Wafer",
+     "Site",
+     "Lot",
+     "Device Name/LOT ID",
+     "Test Program",
+     "Wafer Group"
+    ]
+   },
+   {
+    "group": "Bin Type",
+    "current": "Hard Bin",
+    "controlType": "Pane",
+    "items": [
+     "Hard Bin",
+     "Soft Bin"
+    ]
+   },
+   {
+    "group": "Sort By",
+    "current": "Bin Number",
+    "controlType": "Pane",
+    "items": [
+     "Bin Number",
+     "Bin Occurrence"
+    ]
+   },
+   {
+    "group": "Color Scheme",
+    "current": "Default",
+    "controlType": "Pane",
+    "items": [
+     "Default",
+     "User Defined",
+     "Bins Color Map",
+     "Auto"
+    ]
+   }
+  ]
+ },
+ "wm": {
+  "window": "yieldWerx Ver 4.2.27.22023 - [Michael Justin] - yW_idrees_19_license2 - [Wafer Map Report]",
+  "at": "2026-11-24T19:39:57.2804917+05:00",
+  "groups": [
+   {
+    "group": "Pixel Map FIlters",
+    "current": "Configure Pixel Data Filters",
+    "controlType": "Pane",
+    "items": []
+   },
+   {
+    "group": "Retest Codes",
+    "current": "",
+    "controlType": "Pane",
+    "items": []
+   },
+   {
+    "group": "Specify Dead Pixel Count Range",
+    "current": "",
+    "controlType": "Pane",
+    "items": []
+   },
+   {
+    "group": "Specify Pixel Map Types",
+    "current": "",
+    "controlType": "Pane",
+    "items": []
+   },
+   {
+    "group": "Show Pixel Die Summary",
+    "current": "",
+    "controlType": "Pane",
+    "items": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "group": "Show Passed/Failed Dies",
+    "current": "",
+    "controlType": "Pane",
+    "items": [
+     "Show All",
+     "Show Passed Dies Only",
+     "Show Failed Dies Only"
+    ]
+   },
+   {
+    "group": "Reticle Sites",
+    "current": "All",
+    "controlType": "Pane",
+    "items": [
+     "All",
+     "Custom"
+    ]
+   },
+   {
+    "group": "Show Die Details",
+    "current": "No",
+    "controlType": "Pane",
+    "items": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "group": "Probe Card Sites",
+    "current": "All",
+    "controlType": "Pane",
+    "items": [
+     "All",
+     "Custom"
+    ]
+   },
+   {
+    "group": "Color Scheme",
+    "current": "Default",
+    "controlType": "Pane",
+    "items": [
+     "Default",
+     "User Defined",
+     "Gradient",
+     "Bins Color Map",
+     "Auto"
+    ]
+   },
+   {
+    "group": "Wafer Plotting Option",
+    "current": "Calculated Wafer/Die Size Settings",
+    "controlType": "Pane",
+    "items": [
+     "Actual Wafer/Die Size Settings",
+     "Calculated Wafer/Die Size Settings"
+    ]
+   },
+   {
+    "group": "Map Type",
+    "current": "Bin Map",
+    "controlType": "Pane",
+    "items": [
+     "Bin Map",
+     "Image Map",
+     "Memory Map",
+     "Merged Dies Wafer Map (All)",
+     "Merged Dies Wafer Map (Repeated)",
+     "Grading Map",
+     "Defect Map",
+     "Pixel Map | Pixel Die Summary",
+     "Pixel Map | Pixel Die Image Markers"
+    ]
+   },
+   {
+    "group": "Images Type",
+    "current": "None",
+    "controlType": "Pane",
+    "items": [
+     "None",
+     "Custom",
+     "All"
+    ]
+   },
+   {
+    "group": "Bin Type/Pass Fail",
+    "current": "Hard Bin",
+    "controlType": "Pane",
+    "items": [
+     "Hard Bin",
+     "Soft Bin",
+     "Pass/Fail"
+    ]
+   },
+   {
+    "group": "Specify Bins",
+    "current": "All",
+    "controlType": "Pane",
+    "items": [
+     "All",
+     "Custom"
+    ]
+   },
+   {
+    "group": "Bin Value Display Format",
+    "current": "Decimal only",
+    "controlType": "Pane",
+    "items": [
+     "Decimal only",
+     "Hexadecimal only",
+     "Both Decimal and Hexadecimal"
+    ]
+   },
+   {
+    "group": "Wafer Rotation Settings",
+    "current": "",
+    "controlType": "Pane",
+    "items": [
+     "",
+     "Clockwise",
+     "Anticlockwise"
+    ]
+   },
+   {
+    "group": "Die Color",
+    "menu": true,
+    "items": [],
+    "afterExecute": true
+   },
+   {
+    "group": "Reticle Map",
+    "menu": true,
+    "items": [],
+    "afterExecute": true
+   }
+  ],
+  "exports": "afterExecute"
+ },
+ "yw": {
+  "window": "yieldWerx Ver 4.2.27.22023 - [Michael Justin] - yW_idrees_19_license2 - [Yield By Wafer/Screen]",
+  "at": "2026-11-24T19:40:28.7636967+05:00",
+  "groups": [
+   {
+    "group": "Bin Type",
+    "current": "Hard Bin",
+    "controlType": "Pane",
+    "items": [
+     "Hard Bin",
+     "Soft Bin"
+    ]
+   },
+   {
+    "group": "Filter by Prod/Eng. Lots",
+    "current": "All",
+    "controlType": "Pane",
+    "items": [
+     "Engineering",
+     "Production",
+     "All"
+    ]
+   },
+   {
+    "group": "Period",
+    "current": "None",
+    "controlType": "Pane",
+    "items": [
+     "None",
+     "Hour",
+     "Day",
+     "Week",
+     "Month",
+     "Quarter",
+     "Year"
+    ]
+   },
+   {
+    "group": "Point Labels",
+    "menu": true,
+    "items": [],
+    "afterExecute": true
+   }
+  ],
+  "exports": "afterExecute"
+ },
+ "yl": {
+  "window": "yieldWerx Ver 4.2.27.22023 - [Michael Justin] - yW_idrees_19_license2 - [Yield By Lot]",
+  "at": "2026-11-24T19:40:55.4455122+05:00",
+  "groups": [
+   {
+    "group": "Group By",
+    "current": "Lot",
+    "controlType": "Pane",
+    "items": [
+     "Lot",
+     "Device Name/LOT ID"
+    ]
+   },
+   {
+    "group": "Bin Type",
+    "current": "Hard Bin",
+    "controlType": "Pane",
+    "items": [
+     "Hard Bin",
+     "Soft Bin"
+    ]
+   },
+   {
+    "group": "Filter by Prod/Eng. Lots",
+    "current": "All",
+    "controlType": "Pane",
+    "items": [
+     "Engineering",
+     "Production",
+     "All"
+    ]
+   },
+   {
+    "group": "Period",
+    "current": "None",
+    "controlType": "Pane",
+    "items": [
+     "None",
+     "Hour",
+     "Day",
+     "Week",
+     "Month",
+     "Quarter",
+     "Year"
+    ]
+   }
+  ],
+  "exports": "afterExecute"
+ }
+}

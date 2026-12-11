@@ -1,0 +1,9 @@
+STEP 1: New SBL/SYL Rule SBLSYL-REG-DEMO-38344: CUSTOMER X / WAFER SORT / 4670 / PREBAKE, bins 0 (pass) 1,2 (fail), SBL tab "Use Robust Statistics Calculation" ticked, Calculate
+        Calculate pop-up: ID | Lot Count | Wafer Count | Bin Number(s) | Filtered Dies | Total Dies | Mean(%) | Stdev(%) | Median(%) | IQR(%) | SBL1 Sigma Value | SBL1 Value | SBL2 Sigma Value | SBL2 Value  ||  0 | 2 | 3 | 1,2 | 88 | 2190 | 4.018 | 0.71 | 4.521 | 1.507 | +3 | 7.87 | +4 | 8.986
+STEP 2: Save, then EXECUTE
+        × Success! SBL/SYL Rule has been Processed.
+STEP 3: SBL/SYL Template > View Chart of the SBL template 185
+        chart points 1-6: app SBL1/SBL2 = 6.1479997634887695 / 6.857999801635742, CTL 4.01800012588501
+        expected (robust, what Calculate showed) = 7.87 / 8.986
+        classic Mean + Sigma x Stdev of the same wafers = 6.148 / 6.858  <- what the app actually used
+        6 of the first 6 points use the wrong SBL1 limit

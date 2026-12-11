@@ -1,0 +1,11 @@
+import { currentUser } from '../src/core/currentUser';
+import { query } from '../src/core/db';
+import { closeReports, createTemplate, runParametricTrend } from '../src/core/spcDesktop';
+const before = Number(query(`select isnull(max(Id),0) m from SpcTemplate`)[0]?.m);
+const t0 = Date.now();
+runParametricTrend('Lot', 'Mean');
+console.log('report shown in', Math.round((Date.now() - t0) / 1000), 's');
+const r = createTemplate('Parametric Trend', { chartTitle: 'SPC-REG-CX-PT-LOT', years: 30, alertsOnHistorical: true, email: currentUser().email });
+closeReports();
+console.log('created', JSON.stringify(r), 'total', Math.round((Date.now() - t0) / 1000), 's');
+console.log(JSON.stringify(query(`select Id, Type, GroupBy, RequestStatus, MonitoringOn from SpcTemplate where Id > ${before}`)));

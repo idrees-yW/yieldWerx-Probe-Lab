@@ -1,0 +1,42 @@
+{
+  "summary": "SPC | Desktop SPC Settings - Rule9 \"Yield drops from\" accepts a negative value (-1): the template is saved with \"Yield drops from -1%\" and can never raise an SPC alarm",
+  "description": "Build: 4.2.27.22023 (desktop and web). Database: yW_idrees_19_license2. Data: Customer X / WAFER SORT / 4670 / PREBAKE, lots 73631 and 73632.\n\nSummary\n\nIn the desktop \"SPC Settings\" dialog (Create/Request SPC Template), the SPC Rules tab accepts a negative yield limit. With Rule9 \"Yield drops from\" = -1, \"Save Changes\" shows \"SPC Template has been created successfully!\" and the template is stored with SpcRuleValues = -1 and SPCRuleDescription \"Yield drops from -1%\".\n\nA yield cannot be below 0%, so this template can never report a failure: every wafer passes and no SPC alarm is ever raised. The monitoring the user believes is in place is silently switched off. The same value is refused in the web: the template's Settings dialog (Update Settings / Edit Settings > SPC Rules) shows \"Value can only be between 0 and 100\". The desktop also already refuses values above 100 (\"Yield should be less than or equal to 100%!\"), so only the lower bound is missing.\n\nSteps to reproduce\n\n- Desktop: Reports > Yield Trend > Yield By Wafer/Screen. Select Customer X / PREBAKE, both lots and all wafers, then Execute and OK on Time Period.\n- Click \"Create/Request SPC Template\".\n- General Settings: Historical Data Time Frame = Years, Interval 5.\n- SPC Alarm Settings: a valid Sending Alert Email Address and Alert Recipient Email ID.\n- SPC Rules: Rule9 \"Yield drops from\" = -1.\n- Click \"Save Changes\".\n- Web: Closed Loop Monitoring > SPC > SPC Template; click \"View Chart\" on the new template.\n\nExpected\n\n\"Save Changes\" is refused with a validation message, as in the web Settings dialog (\"Value can only be between 0 and 100\"), and no template is created.\n\nActual\n\n- Desktop: \"SPC Template has been created successfully!\". Template 222 was created (RequestStatus \"Ready For Approval\").\n- Database: SpcTemplate.SpcRuleValues = \"-1\", SPCRuleDescription = \"Yield drops from -1%\".\n- Web chart header: \"SPC Rule: Yield drops from -1%\", \"SPC Control Limits: SPC Lower Limit = -1%\", \"Failure Occurrences: 0 Of 0\". With 98.5% the same 24 wafers give \"24 Of 24\" failures.\n\nBoundaries checked\n\n- -1: accepted (this bug).\n- 0 and 100: accepted (valid boundaries).\n- 100.5 and 101: refused (\"Yield should be less than or equal to 100%!\").\n- Empty and \"abc\": refused with a raw .NET message (separate bug).\n\nThe Yield By Lot template (Rule8, default 97.5) uses the same field and is expected to behave the same; it was not separately reproduced.\n\nEvidence (attached)\n\n- 1-rule9-minus1-entered.png: SPC Rules tab with -1.\n- 2-rule9-minus1-saved-message.png: \"SPC Template has been created successfully!\".\n- 3-web-chart-yield-drops-from-minus1.png: the web chart with \"Yield drops from -1%\" and 0 failures.\n- 6-web-settings-refuses-minus1.png: the web Settings dialog refusing -1 (\"Value can only be between 0 and 100\").\n\nRCA status\n\nNot started. Inferred: the desktop SPC Rules validation checks only the upper bound (<= 100) and not the lower bound (>= 0) that the web validation enforces.\n\nFound during: SPC regression recon, 2026-12-03. Reproduced live in front of the QA owner.",
+  "fields": {
+    "parent": {
+      "key": "YWPD-26854"
+    },
+    "components": [
+      {
+        "id": "13126"
+      }
+    ],
+    "customfield_12368": [
+      "4.2.27.22023"
+    ],
+    "versions": [
+      {
+        "id": "12502"
+      }
+    ],
+    "customfield_12110": {
+      "id": "10835"
+    },
+    "customfield_12225": [
+      {
+        "id": "11029"
+      }
+    ],
+    "customfield_12108": {
+      "id": "10806"
+    },
+    "priority": {
+      "id": "3"
+    }
+  },
+  "attachments": [
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-03-rule9/1-rule9-minus1-entered.png",
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-03-rule9/2-rule9-minus1-saved-message.png",
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-03-rule9/3-web-chart-yield-drops-from-minus1.png",
+    "docs/qa/spc-automation-suite/bugs/evidence/2026-12-03-rule9/6-web-settings-refuses-minus1.png"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "summary": "SPC | Suggestion: write the \"Ping:Ping\" line to yw_SPC_service.log again when \"Test Chart\" > \"Plot on Chart\" is used",
+  "description": "Type: Suggestion (raised at the QA owner's request, 2026-12-09). Build: 4.2.27.22023. Database: yW_idrees_19_license2. Log: C:\\YieldWerxLogs\\yw_SPC_service.log.\n\nWhat happens now\n\nOn a Live SPC chart, Options > Test Chart > Plot on Chart works: a simulated point is stored (SpcTemplateResult.IsSimulated = 1), the chart refreshes, and the SPC service logs \"Real time processing started for template id # <id>\" and \"... has been saved successfully\". But no \"Ping:Ping\" line is written to yw_SPC_service.log. The whole log (2026-11-26 to 2026-12-09, about 32,000 lines, several Test Chart runs) contains no \"Ping\" text at all.\n\nWhat we suggest\n\nPublished test case YWPD-TC-4212 (\"Verify that user able to see the Ping:Ping logs in SPC_service log file\") expects a \"Ping:Ping\" line after Plot on Chart. Please write that line again, so that support and QA can confirm from the log alone that the web app reached the SPC service.\n\nSteps\n\n- Desktop: create an SPC template from Reports > Yield Trend > Yield By Wafer/Screen (CUSTOMER X / WAFER SORT / 4670 / PREBAKE) and save it.\n- Web: Closed Loop Monitoring > SPC > SPC Template > View Chart (the template becomes Live).\n- On the chart: Options > Test Chart, enter a value, click Plot on Chart.\n- Open C:\\YieldWerxLogs\\yw_SPC_service.log.\n\nActual: the simulated point is plotted and processed (log excerpt attached, run 2026-12-08 16:58, template 257), but there is no \"Ping:Ping\" line.\n\nExpected (suggestion): a \"Ping:Ping\" line is logged when the Test Chart request reaches the SPC service, as YWPD-TC-4212 describes.",
+  "fields": {
+    "parent": { "key": "YWPD-26854" },
+    "components": [{ "id": "13126" }],
+    "customfield_12368": ["4.2.27.22023"],
+    "versions": [{ "id": "12502" }],
+    "customfield_12110": { "id": "10835" },
+    "customfield_12225": [{ "id": "11029" }],
+    "customfield_12108": { "id": "10809" },
+    "priority": { "id": "5" }
+  },
+  "attachments": ["docs/qa/spc-automation-suite/bugs/evidence/2026-12-09-test-chart-no-ping/yw_SPC_service-test-chart-excerpt.log"]
+}

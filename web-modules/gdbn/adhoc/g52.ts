@@ -1,0 +1,4 @@
+import { query } from '@core/db';
+console.log(JSON.stringify(query(`select w.Wafer_Sequence s, w.Wafer_ID id, w.Probing_Sequence ps, cast(w.IsActive as int) a, w.SourceWaferSequence src from WAFER w join LOT l on l.Lot_Sequence=w.Lot_Sequence where l.Facility_ID='CUSTOMER X' and l.Program_Name='PREBAKE' and l.Lot_ID='73631' and w.Wafer_ID in ('52','5') order by w.Wafer_ID, w.Wafer_Sequence`)));
+console.log(JSON.stringify(query(`select ID, Wafer_ID, Wafer_Sequence, RecordType, Status, New_Wafer_Sequence, left(ErrorMessage,150) e from GDBN_Dashboard where Lot_ID='73631' and Wafer_ID in ('52','5') order by ID`)));
+console.log(JSON.stringify(query(`select w.Probing_Sequence ps, sum(case when w.SourceWaferSequence is null then 1 else 0 end) nulls, count(*) n from WAFER w join LOT l on l.Lot_Sequence=w.Lot_Sequence where l.Facility_ID='CUSTOMER X' and l.Lot_ID in ('73631','73632') and w.Probing_Sequence in (-3,-4) group by w.Probing_Sequence`)));

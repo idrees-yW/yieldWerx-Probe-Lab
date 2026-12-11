@@ -1,0 +1,2 @@
+import { query } from '@core/db';
+console.log(JSON.stringify(query(`select w.Wafer_Sequence s, w.Wafer_ID id, w.Probing_Sequence ps, cast(w.IsActive as int) a, l.Lot_ID lot from WAFER w join LOT l on l.Lot_Sequence=w.Lot_Sequence where l.Facility_ID='CUSTOMER X' and l.Part_Type='4670' and l.Program_Name='PREBAKE' and (w.Probing_Sequence<>1 or try_cast(w.Wafer_ID as int)>10 or w.Wafer_ID like '%[^0-9]%') order by l.Lot_ID, w.Wafer_ID`)));

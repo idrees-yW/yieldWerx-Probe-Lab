@@ -1,0 +1,691 @@
+{
+  "$comment": "Data-driven desktop verification scenarios (owner request 2026-11-23: 'all possible scenarios'). Every scenario = one report run with one option combination and one selection shape. kind=numbers: every value is compared with the oracle aggregated at the scenario's level; kind=presentation: the option only changes the picture, so the evidence is a screenshot (and the numbers in the Data tab must still equal the numbers scenario). Option VALUES marked observed were seen on 4.2.27.22023 in the manual session; the rest of each combo's item list is read from the live UI by `desktop-verify.mjs --discover` (shared/desktop/options.ps1) into desktop-options.discovered.json, and the matching rules below map discovered names to an aggregation level. A scenario whose option value has not been discovered yet is PENDING, and a PENDING scenario is not passed (exit 4).",
+  "selections": {
+    "P-per-lot": {
+      "probe": "P",
+      "lots": "each",
+      "$": "automation P wafers (-2), one lot at a time"
+    },
+    "MP-per-lot": {
+      "probe": "MP",
+      "lots": "each",
+      "$": "Manual PAT MP wafers (-5), one lot at a time"
+    },
+    "generated-both-lots": {
+      "probe": "GEN",
+      "lots": "all",
+      "$": "every generated wafer of the phase, both lots together (multi-lot)"
+    },
+    "source-per-lot": {
+      "probe": "SOURCE",
+      "lots": "each",
+      "$": "source wafers only (Probe Count not starting with P or MP): the regression guard that generation left them untouched"
+    },
+    "all-per-lot": {
+      "probe": "ALL",
+      "lots": "each",
+      "$": "source and generated wafers together (no Probe Count filter)"
+    },
+    "single-wafer": {
+      "probe": "SOURCE",
+      "lots": "each",
+      "single": true,
+      "$": "one wafer (first of the lot) — needs the wafer-list row calibration"
+    },
+    "source-both-lots": {
+      "probe": "SOURCE",
+      "lots": "all",
+      "$": "source wafers of both lots together (multi-lot)"
+    },
+    "single-generated": {
+      "probe": "GEN",
+      "lots": "each",
+      "single": true,
+      "$": "one generated wafer"
+    },
+    "lot-level-each": {
+      "probe": "SOURCE",
+      "lots": "each",
+      "lotLevel": true,
+      "$": "Yield By Lot, one lot"
+    },
+    "lot-level-all": {
+      "probe": "SOURCE",
+      "lots": "all",
+      "lotLevel": true,
+      "$": "Yield By Lot, both lots"
+    }
+  },
+  "groupByLevels": [
+    {
+      "match": "^None$",
+      "level": "none"
+    },
+    {
+      "match": "^Wafer$",
+      "level": "wafer"
+    },
+    {
+      "match": "^Lot$",
+      "level": "lot"
+    },
+    {
+      "match": "^Test Program$",
+      "level": "testProgram"
+    },
+    {
+      "match": "^Facility$",
+      "level": "facility"
+    },
+    {
+      "match": "Site",
+      "level": "site"
+    },
+    {
+      "match": "Probe Count",
+      "level": "probeCount"
+    },
+    {
+      "match": ".*",
+      "level": "unsupported",
+      "$": "any other group-by: screenshot only, listed for the owner"
+    }
+  ],
+  "reports": {
+    "de": {
+      "title": "Data Extraction (die level)",
+      "axes": {
+        "Export": {
+          "observed": [
+            "CSV"
+          ]
+        }
+      },
+      "scenarios": [
+        {
+          "id": "de-P",
+          "selection": "P-per-lot",
+          "kind": "numbers",
+          "$": "every die record of every P wafer: X, Y, HBin, SBin, PF; bins incl. 61/62/65 (mandatory)"
+        },
+        {
+          "id": "de-MP",
+          "selection": "MP-per-lot",
+          "kind": "numbers"
+        },
+        {
+          "id": "de-source",
+          "selection": "source-per-lot",
+          "kind": "numbers",
+          "$": "source wafers unchanged at die level"
+        }
+      ]
+    },
+    "bh": {
+      "title": "Bin Histogram",
+      "axes": {
+        "Group By": {
+          "observed": [
+            "Wafer"
+          ],
+          "discover": true
+        },
+        "Bin Type": {
+          "observed": [
+            "Hard Bin",
+            "Soft Bin"
+          ]
+        },
+        "Specify Bins": {
+          "observed": [
+            "All"
+          ],
+          "discover": true,
+          "binsSubset": [
+            0,
+            61,
+            62,
+            65
+          ]
+        },
+        "Specify Die(s)": {
+          "observed": [
+            "Include All Dies"
+          ],
+          "discover": true
+        },
+        "Display Format": {
+          "observed": [
+            "Single Line"
+          ],
+          "discover": true,
+          "presentation": true
+        },
+        "Column Header Settings": {
+          "observed": [
+            "Fields To Include"
+          ],
+          "presentation": true
+        }
+      },
+      "scenarios": [
+        {
+          "id": "bh-P",
+          "selection": "P-per-lot",
+          "kind": "numbers",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Hard Bin"
+          },
+          "$": "automation P wafers: mandatory, every number = PAT oracle"
+        },
+        {
+          "id": "bh-MP",
+          "selection": "MP-per-lot",
+          "kind": "numbers",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Hard Bin"
+          },
+          "$": "Manual PAT MP wafers: mandatory, every number = PAT oracle (incl. TC-028 downgrades)"
+        },
+        {
+          "id": "bh-generated-multilot",
+          "selection": "generated-both-lots",
+          "kind": "numbers",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Hard Bin"
+          }
+        },
+        {
+          "id": "bh-all",
+          "selection": "all-per-lot",
+          "kind": "numbers",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Hard Bin"
+          },
+          "$": "source and generated together: every row vs its own oracle"
+        },
+        {
+          "id": "bh-P-soft",
+          "selection": "P-per-lot",
+          "kind": "numbers",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Soft Bin"
+          },
+          "$": "automation P wafers: mandatory, every number = PAT oracle"
+        },
+        {
+          "id": "bh-MP-soft",
+          "selection": "MP-per-lot",
+          "kind": "numbers",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Soft Bin"
+          },
+          "$": "Manual PAT MP wafers: mandatory, every number = PAT oracle (incl. TC-028 downgrades)"
+        },
+        {
+          "id": "bh-wafer-hard-src",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Hard Bin"
+          },
+          "selection": "source-per-lot",
+          "kind": "numbers"
+        },
+        {
+          "id": "bh-wafer-soft-src",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Soft Bin"
+          },
+          "selection": "source-per-lot",
+          "kind": "numbers"
+        },
+        {
+          "id": "bh-wafer-hard-src-multilot",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Hard Bin"
+          },
+          "selection": "source-both-lots",
+          "kind": "numbers"
+        },
+        {
+          "id": "bh-wafer-hard-single",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Hard Bin"
+          },
+          "selection": "single-generated",
+          "kind": "numbers"
+        },
+        {
+          "id": "bh-groupby-*-hard",
+          "options": {
+            "Group By": "*",
+            "Bin Type": "Hard Bin"
+          },
+          "selection": "generated-both-lots",
+          "kind": "numbers",
+          "$": "one scenario per discovered Group By item; aggregated at that level"
+        },
+        {
+          "id": "bh-groupby-*-soft",
+          "options": {
+            "Group By": "*",
+            "Bin Type": "Soft Bin"
+          },
+          "selection": "generated-both-lots",
+          "kind": "numbers"
+        },
+        {
+          "id": "bh-bins-subset",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Hard Bin",
+            "Specify Bins": "subset"
+          },
+          "selection": "generated-both-lots",
+          "kind": "numbers",
+          "$": "only bins 0/61/62/65 shown; their counts unchanged"
+        },
+        {
+          "id": "bh-dies-*",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Hard Bin",
+            "Specify Die(s)": "*"
+          },
+          "selection": "generated-both-lots",
+          "kind": "numbers",
+          "$": "one per discovered Specify Die(s) item; an item the oracle cannot model is listed for the owner"
+        },
+        {
+          "id": "bh-display-*",
+          "options": {
+            "Group By": "Wafer",
+            "Display Format": "*"
+          },
+          "selection": "source-per-lot",
+          "kind": "presentation"
+        }
+      ]
+    },
+    "sbd": {
+      "title": "Stacked Bin Distribution",
+      "axes": {
+        "Group By": {
+          "observed": [
+            "Wafer"
+          ],
+          "discover": true
+        },
+        "Bin Type": {
+          "observed": [
+            "Hard Bin",
+            "Soft Bin"
+          ]
+        },
+        "Specify Bins": {
+          "observed": [
+            "All"
+          ],
+          "discover": true,
+          "binsSubset": [
+            0,
+            61,
+            62,
+            65
+          ]
+        },
+        "Sort By": {
+          "observed": [
+            "Bin Number"
+          ],
+          "discover": true,
+          "presentation": true
+        },
+        "Color Scheme": {
+          "observed": [
+            "Default"
+          ],
+          "discover": true,
+          "presentation": true
+        }
+      },
+      "scenarios": [
+        {
+          "id": "sbd-P",
+          "selection": "P-per-lot",
+          "kind": "numbers",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Hard Bin"
+          },
+          "$": "automation P wafers: mandatory, every number = PAT oracle"
+        },
+        {
+          "id": "sbd-MP",
+          "selection": "MP-per-lot",
+          "kind": "numbers",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Hard Bin"
+          },
+          "$": "Manual PAT MP wafers: mandatory, every number = PAT oracle (incl. TC-028 downgrades)"
+        },
+        {
+          "id": "sbd-generated-multilot",
+          "selection": "generated-both-lots",
+          "kind": "numbers",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Hard Bin"
+          }
+        },
+        {
+          "id": "sbd-all",
+          "selection": "all-per-lot",
+          "kind": "numbers",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Hard Bin"
+          },
+          "$": "source and generated together: every row vs its own oracle"
+        },
+        {
+          "id": "sbd-P-soft",
+          "selection": "P-per-lot",
+          "kind": "numbers",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Soft Bin"
+          },
+          "$": "automation P wafers: mandatory, every number = PAT oracle"
+        },
+        {
+          "id": "sbd-MP-soft",
+          "selection": "MP-per-lot",
+          "kind": "numbers",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Soft Bin"
+          },
+          "$": "Manual PAT MP wafers: mandatory, every number = PAT oracle (incl. TC-028 downgrades)"
+        },
+        {
+          "id": "sbd-wafer-hard-src",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Hard Bin"
+          },
+          "selection": "source-per-lot",
+          "kind": "numbers"
+        },
+        {
+          "id": "sbd-wafer-soft-src",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Soft Bin"
+          },
+          "selection": "source-per-lot",
+          "kind": "numbers"
+        },
+        {
+          "id": "sbd-wafer-hard-src-multilot",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Hard Bin"
+          },
+          "selection": "source-both-lots",
+          "kind": "numbers"
+        },
+        {
+          "id": "sbd-groupby-*-hard",
+          "options": {
+            "Group By": "*",
+            "Bin Type": "Hard Bin"
+          },
+          "selection": "generated-both-lots",
+          "kind": "numbers"
+        },
+        {
+          "id": "sbd-groupby-*-soft",
+          "options": {
+            "Group By": "*",
+            "Bin Type": "Soft Bin"
+          },
+          "selection": "generated-both-lots",
+          "kind": "numbers"
+        },
+        {
+          "id": "sbd-bins-subset",
+          "options": {
+            "Group By": "Wafer",
+            "Bin Type": "Hard Bin",
+            "Specify Bins": "subset"
+          },
+          "selection": "generated-both-lots",
+          "kind": "numbers"
+        },
+        {
+          "id": "sbd-sort-*",
+          "options": {
+            "Group By": "Wafer",
+            "Sort By": "*"
+          },
+          "selection": "source-per-lot",
+          "kind": "presentation"
+        },
+        {
+          "id": "sbd-color-*",
+          "options": {
+            "Group By": "Wafer",
+            "Color Scheme": "*"
+          },
+          "selection": "source-per-lot",
+          "kind": "presentation"
+        }
+      ]
+    },
+    "wm": {
+      "title": "Wafer Map report",
+      "axes": {
+        "Bin Type": {
+          "observed": [
+            "H"
+          ],
+          "$": "shown in the map header Filters line; set from Report Options when discovered",
+          "discover": true
+        },
+        "Die Color": {
+          "discover": true,
+          "presentation": true
+        },
+        "Reticle Map": {
+          "discover": true,
+          "presentation": true
+        },
+        "Export": {
+          "discover": true
+        }
+      },
+      "scenarios": [
+        {
+          "id": "wm-P",
+          "selection": "P-per-lot",
+          "kind": "numbers",
+          "$": "automation P wafers: mandatory, every number = PAT oracle"
+        },
+        {
+          "id": "wm-MP",
+          "selection": "MP-per-lot",
+          "kind": "numbers",
+          "$": "Manual PAT MP wafers: mandatory, every number = PAT oracle (incl. TC-028 downgrades)"
+        },
+        {
+          "id": "wm-generated-multilot",
+          "selection": "generated-both-lots",
+          "kind": "numbers"
+        },
+        {
+          "id": "wm-all",
+          "selection": "all-per-lot",
+          "kind": "numbers",
+          "$": "source and generated together: every row vs its own oracle"
+        },
+        {
+          "id": "wm-src",
+          "selection": "source-per-lot",
+          "kind": "numbers",
+          "$": "Data tab: Total Unique Die, Total Die(s) Test, Yield %; Chart tab header: Dies Count TF/T/P/F/X/U and Yield (OCR)"
+        },
+        {
+          "id": "wm-src-multilot",
+          "selection": "source-both-lots",
+          "kind": "numbers"
+        },
+        {
+          "id": "wm-single",
+          "selection": "single-generated",
+          "kind": "numbers"
+        },
+        {
+          "id": "wm-diecolor-*",
+          "options": {
+            "Die Color": "*"
+          },
+          "selection": "source-per-lot",
+          "kind": "presentation"
+        },
+        {
+          "id": "wm-export-*",
+          "options": {
+            "Export": "*"
+          },
+          "selection": "source-per-lot",
+          "kind": "numbers",
+          "$": "an export format that is machine-readable is parsed and compared like the Data tab"
+        }
+      ]
+    },
+    "yw": {
+      "title": "Yield Trend > Yield By Wafer/Screen",
+      "axes": {
+        "Time Period": {
+          "observed": [
+            "dialog answered OK (whole range)"
+          ]
+        },
+        "Point Labels": {
+          "discover": true,
+          "presentation": true
+        },
+        "Export": {
+          "discover": true
+        }
+      },
+      "scenarios": [
+        {
+          "id": "yw-P",
+          "selection": "P-per-lot",
+          "kind": "numbers",
+          "$": "automation P wafers: Pass Count, Yield (%), Total Unique Die(s) per wafer vs the PAT oracle",
+          "mandatory": true
+        },
+        {
+          "id": "yw-MP",
+          "selection": "MP-per-lot",
+          "kind": "numbers",
+          "$": "Manual PAT MP wafers vs the PAT oracle (incl. TC-028 downgrades)",
+          "mandatory": true
+        },
+        {
+          "id": "yw-generated-multilot",
+          "selection": "generated-both-lots",
+          "kind": "numbers",
+          "mandatory": true
+        },
+        {
+          "id": "yw-single-generated",
+          "selection": "single-generated",
+          "kind": "numbers",
+          "mandatory": true
+        },
+        {
+          "id": "yw-source",
+          "selection": "source-per-lot",
+          "kind": "numbers",
+          "$": "source wafers unchanged",
+          "mandatory": true
+        },
+        {
+          "id": "yw-all",
+          "selection": "all-per-lot",
+          "kind": "numbers",
+          "$": "source and generated together: every row vs its own oracle",
+          "mandatory": true
+        },
+        {
+          "id": "yw-point-labels-*",
+          "options": {
+            "Point Labels": "*"
+          },
+          "selection": "P-per-lot",
+          "kind": "presentation",
+          "mandatory": true
+        },
+        {
+          "id": "yw-export-*",
+          "options": {
+            "Export": "*"
+          },
+          "selection": "P-per-lot",
+          "kind": "numbers",
+          "mandatory": true
+        }
+      ]
+    },
+    "yl": {
+      "title": "Yield Trend > Yield By Lot",
+      "axes": {
+        "Time Period": {
+          "observed": [
+            "dialog answered OK (whole range)"
+          ]
+        },
+        "Export": {
+          "discover": true
+        }
+      },
+      "scenarios": [
+        {
+          "id": "yl-source-per-lot",
+          "selection": "lot-level-each",
+          "kind": "numbers",
+          "$": "per lot: Wafer Count, Pass Count, Total Unique Dies, yield vs the source-only lot oracle (owner rule)"
+        },
+        {
+          "id": "yl-source-both-lots",
+          "selection": "lot-level-all",
+          "kind": "numbers",
+          "$": "both lots: grid rows per lot + chart header totals (Wafer Count, Pass Count, Total Unique Dies, Average Yield)"
+        },
+        {
+          "id": "yl-export-*",
+          "options": {
+            "Export": "*"
+          },
+          "selection": "lot-level-all",
+          "kind": "numbers"
+        }
+      ]
+    }
+  },
+  "ownerRule": "2026-11-23 (QA owner, clarified): (1) Yield reports: generated wafers (P/MP, G/MG, ...) appear ONLY in Yield By Wafer/Screen; Yield By Lot and every other Yield By ... report show source wafers only (intended) and are verified against the source-only oracle. (2) Every non-yield report (Bin Histogram, Stacked Bin Distribution, Data Extraction, Wafer Map, parametric reports, ...) DOES show generated wafers: each generated wafer MUST be selectable and listed with every number equal to the oracle; a missing generated wafer is a defect (BLOCKER)."
+}

@@ -1,0 +1,17 @@
+ORACLE popup: filtered 88 / total 2190; mean 4.018; stdev 0.71; median 4.521; IQR 0.753
+ORACLE SBL1 = 4.018 + 3*0.71 = 6.149; SBL2 = 6.86
+ORACLE SYL1 = 95 - |-3|*0.5 = 93.5; SYL2 = 93
+ORACLE chart SBL By Wafer: wafers 20, dies 536/14284, average 3.617%
+ORACLE chart SYL By Wafer: wafers 20, dies 13612/1208, average 91.849%
+ORACLE failure occurrences {"SBL By Wafer":{"l1":0,"l2":0},"SYL By Wafer":{"l1":6,"l2":6}}
+alarms 40, mismatches 0
+robust {"SBL":true,"SYL":true}; popup robust check: median 4.521 IQR 1.507 -> SBL1 7.869 SBL2 8.985
+FAIL SBL By Wafer point 1 seq 1074: stored 6.148/6.858 | oracle 7.869/8.985
+PASS SBL By Wafer point 7 seq 1077: stored 6.207/7.106 | oracle 6.208/7.108
+PASS SBL By Wafer point 13 seq 1082: stored 8.247/9.646 | oracle 8.247/9.647
+PASS SBL By Wafer point 19 seq 1085: stored 5.369/6.169 | oracle 5.368/6.168
+PASS SYL By Wafer point 1 seq 1074: stored 93.5/93 | oracle 93.5/93
+FAIL SYL By Wafer point 7 seq 1077: stored 90.148/89.608 | oracle 90.568/90.168
+FAIL SYL By Wafer point 13 seq 1082: stored 81.511/78.137 | oracle 84.136/81.636
+FAIL SYL By Wafer point 19 seq 1085: stored 88.933/87.988 | oracle 89.669/88.969
+rolling-limit mismatches 20

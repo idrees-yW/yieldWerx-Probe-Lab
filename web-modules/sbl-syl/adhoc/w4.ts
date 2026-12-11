@@ -1,0 +1,2 @@
+import { query } from '@core/db';
+console.log(JSON.stringify(query(`select Probing_Sequence ps, count(*) n from WAFER where Probing_Sequence <= -2 group by Probing_Sequence`)), JSON.stringify(query(`select Wafer_Sequence s, Wafer_ID, Probing_Sequence ps from WAFER where Wafer_Sequence > 6330 and Probing_Sequence >= -1`)), JSON.stringify(query(`select count(*) n from WAFER where Wafer_ID = char(100)+'elete'`)));

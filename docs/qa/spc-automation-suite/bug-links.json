@@ -1,0 +1,200 @@
+[
+ {
+  "case": "TC-SPC-REG-001",
+  "tc": "YWPD-TC-12127",
+  "bugs": [
+   "YWPD-38486",
+   "YWPD-38487",
+   "YWPD-11764",
+   "YWPD-22294",
+   "YWPD-15680"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-002",
+  "tc": "YWPD-TC-12128",
+  "bugs": [
+   "YWPD-38486",
+   "YWPD-38487",
+   "YWPD-17530"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-003",
+  "tc": "YWPD-TC-12129",
+  "bugs": [
+   "YWPD-11616",
+   "YWPD-15687",
+   "YWPD-12675",
+   "YWPD-12282",
+   "YWPD-10143"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-004",
+  "tc": "YWPD-TC-12130",
+  "bugs": [
+   "YWPD-38352",
+   "YWPD-38485",
+   "YWPD-16061",
+   "YWPD-12304",
+   "YWPD-24929",
+   "YWPD-22305"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-005",
+  "tc": "YWPD-TC-12131",
+  "bugs": [
+   "YWPD-24062",
+   "YWPD-11447",
+   "YWPD-11445",
+   "YWPD-24065",
+   "YWPD-24107"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-006",
+  "tc": "YWPD-TC-12132",
+  "bugs": [
+   "YWPD-38352",
+   "YWPD-38505"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-007",
+  "tc": "YWPD-TC-12133",
+  "bugs": [
+   "YWPD-12694",
+   "YWPD-24336",
+   "YWPD-11898",
+   "YWPD-12677"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-008",
+  "tc": "YWPD-TC-12134",
+  "bugs": [
+   "YWPD-38506",
+   "YWPD-36378",
+   "YWPD-36379",
+   "YWPD-24747",
+   "YWPD-22358",
+   "YWPD-22343",
+   "YWPD-23030",
+   "YWPD-12672",
+   "YWPD-12661",
+   "YWPD-11989",
+   "YWPD-14810"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-009",
+  "tc": "YWPD-TC-12135",
+  "bugs": [
+   "YWPD-38485"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-010",
+  "tc": "YWPD-TC-12136",
+  "bugs": [
+   "YWPD-16262",
+   "YWPD-24014",
+   "YWPD-16236"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-011",
+  "tc": "YWPD-TC-12137",
+  "bugs": [
+   "YWPD-23018",
+   "YWPD-16872",
+   "YWPD-16311",
+   "YWPD-16131",
+   "YWPD-12670",
+   "YWPD-38847"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-012",
+  "tc": "YWPD-TC-12138",
+  "bugs": [
+   "YWPD-22416"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-013",
+  "tc": "YWPD-TC-12139",
+  "bugs": [
+   "YWPD-35508",
+   "YWPD-12689",
+   "YWPD-13834",
+   "YWPD-13835",
+   "YWPD-38841"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-014",
+  "tc": "YWPD-TC-12140",
+  "bugs": [
+   "YWPD-38485",
+   "YWPD-11995",
+   "YWPD-38843"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-015",
+  "tc": "YWPD-TC-12141",
+  "bugs": [
+   "YWPD-22372",
+   "YWPD-16066"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-016",
+  "tc": "YWPD-TC-12142",
+  "bugs": [
+   "YWPD-22372",
+   "YWPD-19425"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-017",
+  "tc": "YWPD-TC-12143",
+  "bugs": [
+   "YWPD-19425",
+   "YWPD-17530"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-018",
+  "tc": "YWPD-TC-12144",
+  "bugs": [
+   "YWPD-23031",
+   "YWPD-10143"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-019",
+  "tc": "YWPD-TC-12145",
+  "bugs": [
+   "YWPD-38552",
+   "YWPD-38351",
+   "YWPD-15094",
+   "YWPD-16129",
+   "YWPD-16041",
+   "YWPD-38827"
+  ]
+ },
+ {
+  "case": "TC-SPC-REG-020",
+  "tc": "YWPD-TC-12146",
+  "bugs": [
+   "YWPD-36818",
+   "YWPD-11371",
+   "YWPD-23756",
+   "YWPD-26353"
+  ]
+ }
+]

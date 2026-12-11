@@ -1,0 +1,13 @@
+import { requireActiveRule, sourceWafer, waferOracle } from '@core/oracle';
+const r = requireActiveRule('PAT-REG-CX-STATIC-TP-COPY');
+const w = sourceWafer('CUSTOMER X', '73631', '6');
+const o = waferOracle(w, [r]);
+const out = o.fails.map((f) => `${f.X},${f.Y} v=${f.v} ${f.side}`);
+console.log(JSON.stringify({ rule: r.Rule_Name, lo: r.Static_PAT_Lo_Limit, hi: r.Static_PAT_Hi_Limit, K: r.Dynamic_val_K ?? null, fails: o.fails.length, lower: o.lowerFails, upper: o.upperFails, apply: r.LimitToApplyId }));
+console.log(out.join('\n'));
+import { seedOracle, seedWatermark } from '@core/oracle';
+import { DATA } from '@core/suite';
+const oldMax = seedWatermark('CUSTOMER X', ['73631'], 4);
+const old = seedOracle({ facility: 'CUSTOMER X', device: DATA.device, testProgram: DATA.testProgram, lots: ['73631'], k: 4, testNumber: DATA.parameter.testNumber, testName: DATA.parameter.testName, maxWaferSequence: oldMax });
+const oldO = waferOracle(w, [r], new Map([[r.Rule_Name, { lo: old.lo, hi: old.hi }]]));
+console.log(`K-4 (old) limits ${old.lo}..${old.hi}: ${oldO.fails.length} fail(s) ${oldO.fails.map((f) => `${f.X},${f.Y}`).join(' ')}`);

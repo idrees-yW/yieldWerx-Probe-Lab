@@ -1,0 +1,42 @@
+import { test } from '@playwright/test';
+test('robust checkbox vs Initial SYL Mean (no save)', async ({ page }) => {
+  test.setTimeout(3 * 60_000);
+  await page.goto('/SBYL/index');
+  await page.getByText('New SBL/SYL Rule', { exact: true }).filter({ visible: true }).first().click();
+  const m = page.locator('.modal:has(#Rule_Name)').first();
+  await m.waitFor({ state: 'visible' });
+  await m.locator('.nav-tabs a', { hasText: 'Parameter' }).first().click();
+  for (const [id, label] of [['Facility', 'CUSTOMER X'], ['Work_Center', 'WAFER SORT'], ['Device', '4670'], ['Test_Program', 'PREBAKE']] as const) {
+    await page.waitForFunction((i) => [...((document.querySelector(`.modal select#${i}`) as HTMLSelectElement | null)?.options ?? [])].length > 0, id, { timeout: 30_000 });
+    await m.locator(`select#${id}`).selectOption({ label });
+    await page.waitForTimeout(2500);
+  }
+  const rows = m.locator('#BinsGrid tr.jqgrow');
+  for (let i = 0; i < (await rows.count()); i++) if (['0', '1', '2'].includes((await rows.nth(i).locator('td').nth(2).innerText()).trim())) await rows.nth(i).locator('input[type=checkbox]').first().check();
+  await m.locator('.nav-tabs a', { hasText: 'SYL' }).last().click();
+  await page.waitForTimeout(1500);
+  const v = async () => ({ mean: await m.locator('#InitialSYLMeanValue').inputValue(), sd: await m.locator('#InitialSYLStdevValue').inputValue(), meanRO: await m.locator('#InitialSYLMeanValue').evaluate((e: HTMLInputElement) => e.readOnly || e.disabled) });
+  const out: Record<string, unknown> = { initial: await v() };
+  await m.locator('#InitialSYLMeanValue').fill('85');
+  await m.locator('#InitialSYLStdevValue').fill('0.5');
+  out.typed = await v();
+  await m.locator('#IsSylRobustStatisticsCalculation').check();
+  await page.waitForTimeout(1500);
+  out.robustOn = await v();
+  await page.screenshot({ path: 'reports/sbl-syl-recon/functions/17-robust-on-syl.png', fullPage: true });
+  await m.locator('input[value="Calculate"]').filter({ visible: true }).first().click();
+  await page.waitForTimeout(6000);
+  out.afterCalculateRobust = await v();
+  out.shown = await m.getByText(/SYL1\s*:/).filter({ visible: true }).allInnerTexts().catch(() => []);
+  await page.screenshot({ path: 'reports/sbl-syl-recon/functions/18-robust-calculate-syl.png', fullPage: true });
+  await m.locator('#IsSylRobustStatisticsCalculation').uncheck();
+  await m.locator('#InitialSYLMeanValue').fill('85');
+  await m.locator('input[value="Calculate"]').filter({ visible: true }).first().click();
+  await page.waitForTimeout(6000);
+  out.afterCalculatePlain = await v();
+  out.shownPlain = await m.getByText(/SYL1\s*:/).filter({ visible: true }).allInnerTexts().catch(() => []);
+  await page.waitForTimeout(1500);
+  out.robustOff = await v();
+  console.log('RESULT', JSON.stringify(out));
+  await m.locator('input[value="Cancel"], button:has-text("Cancel")').filter({ visible: true }).first().click().catch(() => page.keyboard.press('Escape'));
+});

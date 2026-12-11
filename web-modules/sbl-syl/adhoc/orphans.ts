@@ -1,0 +1,4 @@
+import { query } from '@core/db';
+console.log('orphan die rows', JSON.stringify(query(`select d.Wafer_Sequence s, count(*) n from prebake_001 d left join WAFER w on w.Wafer_Sequence = d.Wafer_Sequence where w.Wafer_Sequence is null group by d.Wafer_Sequence`)));
+console.log('lot wafers', JSON.stringify(query(`select l.Lot_ID, w.Probing_Sequence ps, count(*) n, max(w.Wafer_Sequence) mx from WAFER w join LOT l on l.Lot_Sequence=w.Lot_Sequence where l.Program_Name='PREBAKE' and l.Lot_ID in ('73631','73632') group by l.Lot_ID, w.Probing_Sequence order by 1,2`)));
+console.log('wafer ids >10', JSON.stringify(query(`select l.Lot_ID, w.Wafer_ID, w.Wafer_Sequence, w.Probing_Sequence ps, w.IsActive from WAFER w join LOT l on l.Lot_Sequence=w.Lot_Sequence where l.Program_Name='PREBAKE' and TRY_CAST(w.Wafer_ID as int) > 10`)));

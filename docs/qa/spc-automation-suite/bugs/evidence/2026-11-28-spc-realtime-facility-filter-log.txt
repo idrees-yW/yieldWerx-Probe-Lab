@@ -1,0 +1,9 @@
+6669:2026-11-28 06:02:48,460 [7] DEBUG Trisoft.yieldWerx.Infrastructure.Log.Loggers.Log4NetLogger - [639314425485930703] Enter:Publish
+6672:2026-11-28 06:02:52,877 [11] INFO  Trisoft.yieldWerx.Infrastructure.Log.Loggers.Log4NetLogger - [0] Total templates found: 2
+6673:2026-11-28 06:02:52,878 [11] INFO  Trisoft.yieldWerx.Infrastructure.Log.Loggers.Log4NetLogger - [0] Total templates after filtering against facility CUSTOMER X and workcenter WAFER SORT: 0
+6677:2026-11-28 06:03:02,536 [7] DEBUG Trisoft.yieldWerx.Infrastructure.Log.Loggers.Log4NetLogger - [639314425724752610] Enter:Publish
+6679:2026-11-28 06:03:02,797 [11] INFO  Trisoft.yieldWerx.Infrastructure.Log.Loggers.Log4NetLogger - [0] Total templates found: 2
+6680:2026-11-28 06:03:02,798 [11] INFO  Trisoft.yieldWerx.Infrastructure.Log.Loggers.Log4NetLogger - [0] Total templates after filtering against facility CUSTOMER X and workcenter WAFER SORT: 0
+6684:2026-11-28 06:03:34,670 [7] DEBUG Trisoft.yieldWerx.Infrastructure.Log.Loggers.Log4NetLogger - [639314426055281367] Enter:Publish
+6686:2026-11-28 06:03:34,915 [13] INFO  Trisoft.yieldWerx.Infrastructure.Log.Loggers.Log4NetLogger - [0] Total templates found: 2
+6687:2026-11-28 06:03:34,915 [13] INFO  Trisoft.yieldWerx.Infrastructure.Log.Loggers.Log4NetLogger - [0] Total templates after filtering against facility CUSTOMER X and workcenter WAFER SORT: 0

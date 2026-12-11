@@ -1,0 +1,9 @@
+STEP 1: New SBL/SYL Rule SBLSYL-REG-DEMO-38345: CUSTOMER X / WAFER SORT / 4670 / PREBAKE, bins 0 (pass) 1,2 (fail), SYL tab "Use Robust Statistics Calculation" ticked, Calculate
+        Calculate shows (green text): SYL1 :93.50, SYL2 :93.00
+STEP 2: Save, then EXECUTE
+        × Success! SBL/SYL Rule has been Processed.
+STEP 3: SBL/SYL Template > View Chart of the SYL template 188
+        points 7-12: median 91.768, IQR 0.54 | app 90.148 / 89.608 | expected (IQR/1.35) 90.568 / 90.168 | IQR used as sigma 90.148 / 89.609
+        points 13-18: median 91.633, IQR 3.374 | app 81.511 / 78.137 | expected (IQR/1.35) 84.136 / 81.636 | IQR used as sigma 81.511 / 78.138
+        points 19-20: median 91.768, IQR 0.945 | app 88.933 / 87.988 | expected (IQR/1.35) 89.669 / 88.969 | IQR used as sigma 88.934 / 87.989
+        3 re-calculated windows differ from median - sigma x IQR / 1.35
