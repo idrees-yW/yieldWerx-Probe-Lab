@@ -17,7 +17,7 @@ The skills are in `.claude/skills/<name>/SKILL.md`. Each one says what it runs, 
 1. **Get the code.**
 
    ```bash
-   git clone https://github.com/idrees-yW/yieldWerx-probe-lab.git
+   git clone https://github.com/idrees-yW/yieldWerx-Probe-Lab.git
    cd yieldWerx-probe-lab
    git checkout regression-suites
    ```
